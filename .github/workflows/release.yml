@@ -6,7 +6,7 @@ on:
       tag:
         description: Release tag, for example v0.1.0
         required: true
-        default: v0.2.0
+        default: v0.3.0
         type: string
 
 permissions:
@@ -14,8 +14,26 @@ permissions:
 
 jobs:
   macos:
-    name: Build macOS Apple silicon package
-    runs-on: macos-15
+    name: Build macOS packages
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - architecture: arm64
+            runner: macos-15
+            ffmpeg_arch: arm64
+            tunnel_asset: cloudflared-darwin-arm64.tgz
+            tunnel_sha256: f6d58eeec91ad1ec5fd1f7e4a587303772929b2625be5d24068033851c36ff55
+            package: Port8080-macOS-arm64.dmg
+            artifact: Port8080-macOS-arm64
+          - architecture: amd64
+            runner: macos-15-intel
+            ffmpeg_arch: x86_64
+            tunnel_asset: cloudflared-darwin-amd64.tgz
+            tunnel_sha256: 6153d9ec629174882a3adbff2f7dc5a24b4f3bdd7ccc38eaa84fba26eb890311
+            package: Port8080-macOS-x64.dmg
+            artifact: Port8080-macOS-x64
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -30,10 +48,12 @@ jobs:
         env:
           CGO_ENABLED: '1'
           GOOS: darwin
-          GOARCH: arm64
+          GOARCH: ${{ matrix.architecture }}
         run: go build -trimpath -ldflags='-s -w' -o "$RUNNER_TEMP/Port8080/Port8080" .
       - name: Build minimal FFmpeg with macOS capture and hardware H.264
         shell: bash
+        env:
+          FFMPEG_ARCH: ${{ matrix.ffmpeg_arch }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/Port8080"
@@ -42,7 +62,7 @@ jobs:
           cd "$RUNNER_TEMP/ffmpeg-7.1.1"
           ./configure \
             --prefix="$RUNNER_TEMP/ffmpeg-install" \
-            --arch=arm64 --target-os=darwin --cc=clang \
+            --arch="$FFMPEG_ARCH" --target-os=darwin --cc=clang \
             --enable-static --disable-shared --disable-debug --disable-doc \
             --enable-avdevice --enable-indev=avfoundation --enable-videotoolbox
           make -j3
@@ -51,11 +71,15 @@ jobs:
           cp COPYING.LGPLv2.1 "$RUNNER_TEMP/Port8080/FFmpeg-LICENSE.txt"
       - name: Add verified Cloudflare Tunnel helper and start command
         shell: bash
+        env:
+          TUNNEL_ASSET: ${{ matrix.tunnel_asset }}
+          TUNNEL_SHA256: ${{ matrix.tunnel_sha256 }}
+          PACKAGE_FILENAME: ${{ matrix.package }}
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/Port8080"
-          curl -fsSL https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-darwin-arm64.tgz -o cloudflared.tgz
-          echo 'f6d58eeec91ad1ec5fd1f7e4a587303772929b2625be5d24068033851c36ff55  cloudflared.tgz' | shasum -a 256 -c -
+          curl -fsSL "https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/$TUNNEL_ASSET" -o cloudflared.tgz
+          echo "$TUNNEL_SHA256  cloudflared.tgz" | shasum -a 256 -c -
           tar -xzf cloudflared.tgz
           rm cloudflared.tgz
           cp "$GITHUB_WORKSPACE/app/Start Port8080.command" .
@@ -70,14 +94,13 @@ jobs:
           EOF
           mkdir -p "$RUNNER_TEMP/Port8080-dmg"
           mv "$RUNNER_TEMP/Port8080" "$RUNNER_TEMP/Port8080-dmg/Port8080"
-          hdiutil create -quiet -volname Port8080 -srcfolder "$RUNNER_TEMP/Port8080-dmg" -ov -format UDZO "$RUNNER_TEMP/Port8080-macOS-arm64.dmg"
+          hdiutil create -quiet -volname Port8080 -srcfolder "$RUNNER_TEMP/Port8080-dmg" -ov -format UDZO "$RUNNER_TEMP/$PACKAGE_FILENAME"
       - uses: actions/upload-artifact@v4
         with:
-          name: Port8080-macOS-arm64
-          path: ${{ runner.temp }}/Port8080-macOS-arm64.dmg
+          name: ${{ matrix.artifact }}
+          path: ${{ runner.temp }}/${{ matrix.package }}
           if-no-files-found: error
           retention-days: 7
-
   windows:
     name: Build Windows x64 package
     runs-on: windows-2025
@@ -160,4 +183,5 @@ jobs:
           prerelease: false
           files: |
             release-assets/Port8080-macOS-arm64.dmg
+            release-assets/Port8080-macOS-x64.dmg
             release-assets/Port8080-Windows-x64.zip
