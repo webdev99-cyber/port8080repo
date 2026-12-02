@@ -1,5 +1,5 @@
 (() => {
-  const winButton = document.querySelector('#download-windows');
+  const downloadButtons = [...document.querySelectorAll('.download-button')];
   const releaseNote = document.querySelector('#release-note');
 
   const setDownload = (platform, assetName, release) => {
@@ -31,6 +31,8 @@
       });
       if (!response.ok) throw new Error('No public release found yet');
       const release = await response.json();
+      setDownload('mac-arm64', config.assets.macArm64, release);
+      setDownload('mac-intel', config.assets.macIntel, release);
       setDownload('windows', config.assets.windows, release);
       releaseNote.textContent = `Downloads from ${release.tag_name || 'the latest release'} · View the release on GitHub`;
       const link = document.createElement('a');
@@ -41,7 +43,7 @@
       releaseNote.replaceChildren(document.createTextNode(`${release.tag_name || 'Latest release'} · `), link);
     })
     .catch(() => {
-      winButton.setAttribute('aria-disabled', 'true');
-      releaseNote.textContent = 'The Windows download is temporarily unavailable. Mac build instructions are still available above.';
+      downloadButtons.forEach((button) => button.setAttribute('aria-disabled', 'true'));
+      releaseNote.textContent = 'Downloads are temporarily unavailable. Please try again later.';
     });
 })();
