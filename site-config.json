@@ -1,7 +1,8 @@
 {
   "repository": "webdev99-cyber/port8080repo",
   "assets": {
-    "mac": "Port8080-macOS-arm64.dmg",
+    "macArm64": "Port8080-macOS-arm64.dmg",
+    "macIntel": "Port8080-macOS-x64.dmg",
     "windows": "Port8080-Windows-x64.zip"
   }
 }
