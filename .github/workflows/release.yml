@@ -50,6 +50,9 @@ jobs:
           GOOS: darwin
           GOARCH: ${{ matrix.architecture }}
         run: go build -trimpath -ldflags='-s -w' -o "$RUNNER_TEMP/Port8080/Port8080" .
+      - name: Install NASM for Intel FFmpeg build
+        if: matrix.architecture == 'amd64'
+        run: brew install nasm
       - name: Build minimal FFmpeg with macOS capture and hardware H.264
         shell: bash
         env:
