@@ -1,8 +1,9 @@
 const REPOSITORY = "webdev99-cyber/port8080repo";
 const BRANCH = "main";
-const FILES = new Set(["index.html", "styles.css", "app.js", "site-config.json", "favicon.svg"]);
+const FILES = new Set(["index.html", "game.html", "styles.css", "app.js", "site-config.json", "favicon.svg"]);
 const TYPES = {
   "index.html": "text/html; charset=utf-8",
+  "game.html": "text/html; charset=utf-8",
   "styles.css": "text/css; charset=utf-8",
   "app.js": "text/javascript; charset=utf-8",
   "site-config.json": "application/json; charset=utf-8",

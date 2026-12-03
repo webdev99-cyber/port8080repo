@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101310">
+  <meta name="description" content="Port8080 Game is a planned isolated gaming computer you can use from your browser.">
+  <link rel="canonical" href="https://port8080.dpdns.org/game.html">
+  <meta property="og:title" content="Port8080 Game — a separate game space">
+  <meta property="og:description" content="A planned virtual gaming workspace, streamed to your browser and kept separate from your desktop.">
+  <title>Port8080 Game — a separate game space</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="game-page">
+  <header class="site-header wrap">
+    <a class="brand" href="index.html" aria-label="Port8080 home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>port<span class="brand-number">8080</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Port8080 Remote</a>
+      <a href="#how-game-works">How it works</a>
+      <a class="nav-download" href="#availability">Availability</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="game-hero wrap">
+      <div class="game-hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> PORT8080 GAME · IN DEVELOPMENT</p>
+        <h1>A separate game space.<br><em>Right in your browser.</em></h1>
+        <p class="hero-lede">Port8080 Game is being designed as a temporary virtual computer for games. It would use your computer’s processor and memory while keeping its own desktop separate from your everyday files and apps.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#availability">See development status <span aria-hidden="true">↓</span></a>
+          <a class="button button-quiet" href="index.html">Explore Port8080 Remote <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-note">Not available to download yet · Graphics support will depend on the computer</p>
+      </div>
+      <div class="game-screen-card" aria-label="Illustration of a game running in an isolated virtual computer">
+        <div class="screen-top"><div class="window-dots"><b></b><b></b><b></b></div><span>PORT8080 GAME / VIRTUAL SESSION</span><span class="game-badge">PLANNED</span></div>
+        <div class="game-screen-art">
+          <div class="game-stars"></div>
+          <div class="game-horizon"></div>
+          <div class="game-mountain mountain-back"></div>
+          <div class="game-mountain mountain-front"></div>
+          <div class="game-window-label"><i></i> SEPARATE GUEST COMPUTER</div>
+          <div class="game-status-chip"><span>CPU</span><b>HOST POWER</b></div>
+        </div>
+        <div class="screen-bottom"><span>VIRTUAL DISPLAY · PRIVATE SESSION</span><span>BROWSER VIEWER</span></div>
+      </div>
+    </section>
+
+    <section class="game-status-band" id="availability">
+      <div class="wrap game-status-inner">
+        <div class="game-status-mark" aria-hidden="true">↗</div>
+        <div><p class="eyebrow">DEVELOPMENT STATUS</p><h2>The isolated computer is not ready yet.</h2><p>The current Port8080 app does not create a virtual game computer. This page describes the planned software; there is no Port8080 Game download at this time.</p></div>
+        <span class="status-pill">IN DEVELOPMENT</span>
+      </div>
+    </section>
+
+    <section class="section wrap game-how" id="how-game-works">
+      <div class="section-head"><p class="eyebrow">THE PLAN</p><h2>A game session with its own boundary.</h2><p>The goal is to keep the game environment separate from the host desktop, then show only the virtual display in a browser.</p></div>
+      <div class="game-steps">
+        <article class="game-step"><span class="step-num">01</span><div class="step-icon">▣</div><h3>Start a temporary computer</h3><p>A virtual machine would run its own operating system and game session using a limited share of the host’s CPU and memory.</p></article>
+        <article class="game-step"><span class="step-num">02</span><div class="step-icon">⌁</div><h3>Stream its display</h3><p>The browser would receive video from the virtual display and send mouse and keyboard input to the guest computer.</p></article>
+        <article class="game-step"><span class="step-num">03</span><div class="step-icon">⏻</div><h3>End and discard the session</h3><p>The planned default is to stop the virtual machine and discard its temporary changes when you finish.</p></article>
+      </div>
+    </section>
+
+    <section class="game-details-band">
+      <div class="wrap game-details">
+        <div><p class="eyebrow">BUILT AROUND SEPARATION</p><h2>Your host stays yours.</h2><p>Port8080 Game is intended to avoid controlling the host desktop. The virtual machine should not receive access to host folders, clipboard, accounts, or connected devices by default.</p></div>
+        <div class="game-detail-list">
+          <article><span>01</span><div><h3>Separate virtual display</h3><p>Game video and controls stay inside the guest session.</p></div></article>
+          <article><span>02</span><div><h3>Temporary by default</h3><p>Guest changes are planned to disappear when the session ends.</p></div></article>
+          <article><span>03</span><div><h3>Hardware depends on the device</h3><p>Virtual graphics and game performance vary by operating system, processor, and graphics hardware. GPU acceleration is not guaranteed.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-bottom wrap">
+      <p class="eyebrow">A NEW PART OF PORT8080</p>
+      <h2>One name. Two different ideas.</h2>
+      <div class="game-products">
+        <article><span class="product-tag">PORT8080 REMOTE</span><h3>Reach your own desktop</h3><p>The existing app shares the host computer’s real desktop. It is not isolated.</p><a href="index.html">Visit Port8080 Remote <span>↗</span></a></article>
+        <article class="game-product-new"><span class="product-tag">PORT8080 GAME</span><h3>Run games in a separate virtual computer</h3><p>The planned app would stream a guest desktop to the browser. Work on the VM backend is still needed.</p><a href="#availability">Check availability <span>↓</span></a></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>port<span class="brand-number">8080</span></span></a><span>Port8080 Game · In development</span><a href="index.html">Port8080 Remote ↗</a></div></footer>
+</body>
+</html>
