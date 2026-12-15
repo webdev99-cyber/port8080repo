@@ -1,4 +1,4 @@
-import { PROVIDERS, listModels, chat } from './providers.js?v=2.5';
+import { PROVIDERS, listModels, chat } from './providers.js?v=2.6';
 
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -7,15 +7,23 @@ const md = (s) => esc(s).replace(/```(?:\w+)?\n([\s\S]*?)\n?```/g, '<pre>$1</pre
 
 const DEFAULTS = { provider: 'anthropic', theme: 'system', system: '', temp: '', max: 4096, ask: 'risky', tools: true, providers: {} };
 const ENDPOINT_PROVIDERS = new Set(['custom', 'ollama']);
-let cfg, chats = [], curId, busy = false, stopped = false, error = '', developerBuild = false, bootLogTimer;
+let cfg, chats = [], curId, busy = false, stopped = false, error = '', bootLogTimer;
+const developerBuild = document.querySelector('meta[name="computer-agent-build"]')?.content === 'developer';
+const fetchTimed = async (url, options = {}, timeoutMs = 5000) => {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try { return await fetch(url, { ...options, signal: controller.signal }); }
+  finally { clearTimeout(timer); }
+};
 
 const save = () => fetch('/store', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cfg, chats, curId }) });
 const cur = () => chats.find((c) => c.id === curId);
 const prov = (id = cfg.provider) => (cfg.providers[id] ||= { key: '', base: '', model: PROVIDERS[id].model, models: [] });
 const showView = (v) => { $('bootView').hidden = v !== 'boot'; $('chatView').hidden = v !== 'chat'; $('settingsView').hidden = v !== 'settings'; $('setupView').hidden = v !== 'setup'; $('devLogsView').hidden = v !== 'logs'; $('appHeader').hidden = v === 'setup' || v === 'boot'; $('drawer').hidden = true; if (v !== 'boot' && bootLogTimer) { clearInterval(bootLogTimer); bootLogTimer = undefined; } };
 async function loadDeveloperLogs() { $('logStatus').textContent = 'Refreshing…'; try { const r = await fetch('/logs'); if (!r.ok) throw new Error('Could not load logs.'); $('developerLogs').textContent = await r.text(); $('logStatus').textContent = 'Updated just now'; } catch (e) { $('logStatus').textContent = e.message; } }
-async function updateBootLog() { try { const r = await fetch('/logs'); if (r.ok) { const log = await r.text(); $('bootDeveloperLog').textContent = log; $('bootDeveloperLog').scrollTop = $('bootDeveloperLog').scrollHeight; } } catch { $('bootDeveloperLog').textContent = 'Waiting for startup log…'; } }
+async function updateBootLog() { try { const r = await fetchTimed('/logs', {}, 2000); if (r.ok) { const log = await r.text(); $('bootDeveloperLog').textContent = log; $('bootDeveloperLog').scrollTop = $('bootDeveloperLog').scrollHeight; } else $('bootDeveloperLog').textContent = `Could not read startup log (HTTP ${r.status}).`; } catch { $('bootDeveloperLog').textContent = 'Waiting for the local startup log…'; } }
 function startBootLog() { $('bootDeveloperLogWrap').hidden = false; updateBootLog(); if (!bootLogTimer) bootLogTimer = setInterval(updateBootLog, 700); }
+if (developerBuild) { $('devLogsButton').hidden = false; startBootLog(); }
 
 // ---------- computer tools ----------
 const INT = { type: 'integer' }, STR = { type: 'string' };
@@ -183,7 +191,7 @@ function setupChoose(mode) {
     runOllamaSetup();
   } else {
     $('setupOptions').hidden = false;
-    $('setupTitle').textContent = 'Let's get your assistant ready';
+    $('setupTitle').textContent = "Let's get your assistant ready";
     $('setupLead').textContent = 'Choose an AI service you already use.';
     if (!$('setupProvider').options.length) $('setupProvider').innerHTML = Object.entries(PROVIDERS).filter(([id]) => id !== 'ollama').map(([id, P]) => `<option value="${id}">${id === 'custom' ? 'Another AI service' : P.name}</option>`).join('');
     const savedId = cfg.provider in PROVIDERS && cfg.provider !== 'ollama' ? cfg.provider : 'anthropic';
@@ -332,18 +340,17 @@ $('stop').onclick = () => { stopped = true; };
 // ---------- start ----------
 (async () => {
   try {
-    const build = await (await fetch('/build-info')).json();
-    developerBuild = !!build.developer;
-    $('devLogsButton').hidden = !build.developer;
-    if (developerBuild) startBootLog();
-    const s = await (await fetch('/store')).json();
+    const storeResponse = await fetchTimed('/store', {}, 5000);
+    if (!storeResponse.ok) throw new Error(`Local settings request failed (HTTP ${storeResponse.status}).`);
+    const s = await storeResponse.json();
     cfg = { ...DEFAULTS, ...s.cfg, providers: s.cfg?.providers || {} };
     chats = s.chats || []; curId = s.curId;
     buildSettings(); applyTheme(); syncHeader();
     const current = prov();
     const configured = ENDPOINT_PROVIDERS.has(cfg.provider) ? !!current.base && !!current.model : !!current.key;
     if (cfg.provider === 'ollama' && (cfg.setupComplete || configured)) {
-      const status = await (await fetch('/ollama/status')).json().catch(() => ({}));
+      const statusResponse = await fetchTimed('/ollama/status', {}, 7000);
+      const status = await statusResponse.json();
       if (status.running && status.availableModel) {
         await activateOllama(status);
       } else await runOllamaSetup();
@@ -354,20 +361,21 @@ $('stop').onclick = () => { stopped = true; };
       if (!cur()) newChat(); else { showView('chat'); render(); }
       return;
     }
-    const status = await (await fetch('/ollama/status')).json().catch(() => ({}));
+    const statusResponse = await fetchTimed('/ollama/status', {}, 7000);
+    const status = await statusResponse.json();
     if (status.installed) {
       if (status.availableModel && status.running) await activateOllama(status);
       else await runOllamaSetup();
     } else showView('setup');
-  } catch {
+  } catch (e) {
     if (developerBuild) {
       $('bootTitle').textContent = 'Could not finish opening';
-      $('bootMessage').textContent = 'Startup details are shown below. Review the log and try again.';
+      $('bootMessage').textContent = `${e.name === 'AbortError' ? 'A local startup check timed out.' : 'Computer Agent could not finish opening.'} Review the log and try again.`;
       $('bootSpinner').hidden = true; $('bootRetry').hidden = false;
       startBootLog();
     } else {
       showView('setup');
-      $('setupStatus').textContent = 'Computer Agent could not finish opening. Close and reopen the app to try again.';
+      $('setupStatus').textContent = e.name === 'AbortError' ? 'A local startup check timed out. Close and reopen the app to try again.' : 'Computer Agent could not finish opening. Close and reopen the app to try again.';
     }
   }
 })();
