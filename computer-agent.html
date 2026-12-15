@@ -27,7 +27,8 @@
         <a class="nav-link" href="index.html">Home</a>
         <a class="nav-link active" href="computer-agent.html">Computer Agent</a>
         <a class="nav-link" href="port8080.html">Remote Desktop</a>
-      <a class="nav-link" href="downloads.html">Downloads</a></nav>
+        <a class="nav-link" href="downloads.html">Downloads</a>
+      </nav>
     </div>
   </header>
 
@@ -53,7 +54,7 @@
             <li><strong>AI-powered computer control:</strong> Screenshot, click, type, key commands, shell access.</li>
             <li><strong>AMS support:</strong> Automated Movement String for repetitive tasks — run a whole sequence in one batch with no think-send-think delays.</li>
             <li><strong>AI model selection:</strong> Easy Ollama setup at startup, or detailed API configuration (OpenRouter, OpenAI, Anthropic, Gemini, Custom).</li>
-            <li><strong>Token-authenticated sessions:</strong> Secure, temporary links that grant control only to those who have them.</li>
+            <li><strong>Local-only interface:</strong> The agent UI listens on this computer and is not a remote-desktop product.</li>
             <li><strong>Emergency stop:</strong> Slam mouse into top-left corner to abort instantly.</li>
           </ul>
 
@@ -61,7 +62,6 @@
           <ol>
             <li>Download and extract the Computer Agent package, then run the launcher for your operating system.</li>
             <li>Your browser auto-opens at <code>http://127.0.0.1:8765</code>.</li>
-            <li>Choose a model at startup: <b>[1] Easy Ollama</b> (recommended) or <b>[2] Detailed API</b>.</li>
             <li>The local interface opens in your default browser. Configure a model provider there; the AI uses the computer tools you enable.</li>
           </ol>
 
@@ -69,7 +69,7 @@
             <h3>Download & Install Computer Agent</h3>
             <p>Follow these steps to get the agent running on your machine:</p>
             <ol>
-              <li><b>Prerequisites:</b> Python 3.10+ and internet access for the initial setup; use macOS, Windows, or Linux with an X11 desktop session.</li>
+              <li><b>Prerequisites:</b> Python 3.10+ and internet access for setup. Supported targets are macOS, Windows, and Linux X11; Linux Wayland is unsupported.</li>
               <li><b>Download:</b> <a href="downloads/computer-agent.zip">Computer Agent source bundle (.zip)</a>, then extract it.</li>
               <li><b>macOS:</b> In Terminal, run <code>cd computer-agent && ./start-mac.command</code>.</li>
               <li><b>Windows:</b> In the extracted folder, double-click <code>start-windows.bat</code>.</li>
@@ -96,7 +96,6 @@
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="port8080.html">Remote Desktop</a>
-        <a href="ollama.html">Ollama Models</a>
       </div>
     </div>
   </footer>
