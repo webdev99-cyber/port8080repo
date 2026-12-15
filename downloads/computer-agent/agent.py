@@ -367,7 +367,7 @@ class H(BaseHTTPRequestHandler):
                 if log_path.exists():
                     try: chunks.append(f'--- {log_path.name} ---\n' + log_path.read_text(errors='replace')[-30000:])
                     except OSError as e: chunks.append(f'--- {log_path.name}: {e} ---')
-            return self.send(200, '\n\n'.join(chunks) or 'No log entries yet.', 'text/plain; charset=utf-8')
+            return self.send(200, ('\n\n'.join(chunks) or 'No log entries yet.').encode(), 'text/plain; charset=utf-8')
         name = 'index.html' if path == '/' else path.lstrip('/')
         if name not in TYPES: return self.send(404, {})
         cookie = {'set-cookie': f't={TOKEN}; HttpOnly; SameSite=Strict; Path=/'} if name == 'index.html' else {}
