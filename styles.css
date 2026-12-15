@@ -16,6 +16,18 @@
   --accent: #c6f55f;
   --accent-2: #7fe6b0;
   --accent-ink: #101704;
+  /* Per-tool accent colors */
+  --agent-accent: #c6f55f;      /* Computer Agent - lime */
+  --agent-accent-2: #7fe6b0;
+  --agent-accent-ink: #101704;
+
+  --desktop-accent: #ffad70;    /* port8080 Remote Desktop - orange */
+  --desktop-accent-2: #ff9e45;
+  --desktop-accent-ink: #21152d;
+
+  --ollama-accent: #c8a2ff;     /* Ollama Models - purple */
+  --ollama-accent-2: #d6a4f0;
+  --ollama-accent-ink: #21152d;
   --radius: 16px;
   --radius-sm: 10px;
   --radius-pill: 999px;
