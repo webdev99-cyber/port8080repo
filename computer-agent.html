@@ -27,8 +27,7 @@
         <a class="nav-link" href="index.html">Home</a>
         <a class="nav-link active" href="computer-agent.html">Computer Agent</a>
         <a class="nav-link" href="port8080.html">Remote Desktop</a>
-        <a class="nav-link" href="ollama.html">Ollama Models</a>
-      </nav>
+      <a class="nav-link" href="downloads.html">Downloads</a></nav>
     </div>
   </header>
 
@@ -60,25 +59,27 @@
 
           <h3>Getting Started</h3>
           <ol>
-            <li>Run <code>./run.command</code> or <code>venv/bin/python agent.py</code> on the computer you want to control.</li>
+            <li>Download and extract the Computer Agent package, then run the launcher for your operating system.</li>
             <li>Your browser auto-opens at <code>http://127.0.0.1:8765</code>.</li>
             <li>Choose a model at startup: <b>[1] Easy Ollama</b> (recommended) or <b>[2] Detailed API</b>.</li>
-            <li>Share the private link shown in the host window to control from any Chrome browser.</li>
+            <li>The local interface opens in your default browser. Configure a model provider there; the AI uses the computer tools you enable.</li>
           </ol>
 
           <div class="download-section">
             <h3>Download & Install Computer Agent</h3>
             <p>Follow these steps to get the agent running on your machine:</p>
             <ol>
-              <li><b>Prerequisites:</b> macOS or Windows computer with Chrome browser.</li>
-              <li><b>Install:</b> Run <code>./run.command</code> (auto-installs Python venv, pyautogui, pillow, pyperclip).</li>
-              <li><b>Or manual:</b> Run <code>venv/bin/python agent.py</code>.</li>
-              <li><b>Browser opens:</code> at <code>http://127.0.0.1:8765</code>.</li>
-              <li><b>Choose AI:</b> At startup, select option [1] for Easy Ollama or [2] for Detailed API.</li>
-              <li><b>Share link:</code> The host window shows a private link. Share it with who you trust to control the computer.</li>
+              <li><b>Prerequisites:</b> Python 3.10+ and internet access for the initial setup; use macOS, Windows, or Linux with an X11 desktop session.</li>
+              <li><b>Download:</b> <a href="downloads/computer-agent.zip">Computer Agent source bundle (.zip)</a>, then extract it.</li>
+              <li><b>macOS:</b> In Terminal, run <code>cd computer-agent && ./start-mac.command</code>.</li>
+              <li><b>Windows:</b> In the extracted folder, double-click <code>start-windows.bat</code>.</li>
+              <li><b>Linux:</b> In a terminal, run <code>cd computer-agent && ./start-linux.sh</code>. Wayland is not supported by the current input backend.</li>
+              <li><b>Browser opens:</b> at <code>http://127.0.0.1:8765</code>.</li>
+              <li><b>Choose AI:</b> Configure your model provider in the app. Ollama is an optional model provider, not a separate portal product.</li>
+              <li><b>Privacy:</b> The agent UI is local to this computer. Never expose its port to the public internet.</li>
             </ol>
-            <p><b>Viewer device:</b> Any Chrome browser. Open the private link to start controlling.</p>
-            <a class="btn btn-primary" href="https://port8080.dpdns.org/" target="_blank" rel="noopener">Open Computer Agent ▶</a>
+            <p><b>Model setup:</b> Choose an available provider in Settings. Ollama is optional; hosted providers require your own API key.</p>
+            <a class="btn btn-primary" href="downloads/computer-agent.zip">Download Computer Agent</a>
           </div>
         </div>
       </div>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Computer Agent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <button id="hist" title="Conversations" aria-label="Conversations">☰</button>
+    <strong id="title">Computer Agent</strong>
+    <span class="grow"></span>
+    <button id="newChat" title="New chat" aria-label="New chat">+</button>
+    <button id="themeBtn" aria-label="Change theme">◐</button>
+    <button id="gear" title="Settings" aria-label="Settings">⚙</button>
+  </header>
+
+  <main id="chatView">
+    <div class="picker">
+      <select id="provider" aria-label="Provider"></select>
+      <input id="model" list="models" placeholder="Model" aria-label="Model" autocomplete="off">
+      <datalist id="models"></datalist>
+    </div>
+    <div id="drawer" hidden></div>
+    <div id="log"></div>
+    <form id="form">
+      <textarea id="task" rows="2" placeholder="Message the AI. Enter to send, Shift+Enter for a new line."></textarea>
+      <div class="row">
+        <label class="check"><input type="checkbox" data-c="tools"> Computer access</label>
+        <span class="grow"></span>
+        <button id="send">Send</button>
+        <button id="stop" type="button" hidden>Stop</button>
+      </div>
+    </form>
+  </main>
+
+  <main id="settingsView" hidden>
+    <h2>Connections</h2>
+    <p class="mut">Each provider uses an API key. Press Connect to check the key and load its models.</p>
+    <div id="providers"></div>
+    <h2>Chat</h2>
+    <section>
+      <label>System prompt<textarea data-c="system" rows="3" placeholder="Optional instructions for every chat"></textarea></label>
+      <label>Temperature<input data-c="temp" placeholder="Blank uses the model default"></label>
+      <label>Max reply tokens<input data-c="max" type="number" min="1"></label>
+      <label>Theme<select data-c="theme"><option value="system">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <label>Ask before acting<select data-c="ask"><option value="risky">Only for commands and file changes</option><option value="all">Before every action</option><option value="none">Never</option></select></label>
+    </section>
+    <button id="back">Back to chat</button>
+  </main>
+  <dialog id="confirmBox"><p id="confirmText"></p><div class="row"><button id="allow">Allow</button><button id="deny" class="sec">Deny</button></div></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

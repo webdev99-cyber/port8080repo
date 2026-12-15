@@ -1,182 +1,24 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>port8080 — Downloads & Setup</title>
-  <meta name="theme-color" content="#0a0b09">
-  <meta name="description" content="Download and setup instructions for all portal tools">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Downloads — port8080 tools</title>
+  <meta name="description" content="Download the AI Computer Agent or port8080 Remote Desktop, with separate setup instructions for each.">
   <link rel="canonical" href="https://port8080.dpdns.org/downloads">
-  <meta property="og:title" content="port8080 — Downloads & Setup">
-  <meta property="og:description" content="Setup guides and download instructions">
-  <meta property="og:url" content="https://port8080.dpdns.org/downloads">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+  <style>
+    .download-wrap{width:min(1100px,calc(100% - 40px));margin:72px auto}.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.product{border:1px solid var(--line,#343c33);border-radius:18px;padding:28px;background:var(--panel,#171c17)}.product.agent{--product-accent:#bca7ff}.product.remote{--product-accent:#78e5d0}.product h2{color:var(--product-accent);margin:0 0 10px}.product p,.product li{line-height:1.7;color:var(--muted,#a0a89c)}.product ol{padding-left:22px}.asset-list{display:grid;gap:10px;margin:22px 0}.asset-list a,.agent-download{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px;border-radius:10px;border:1px solid var(--product-accent);color:var(--product-accent);font-weight:700}.asset-list a[aria-disabled=true]{opacity:.55;pointer-events:none}.asset-state,.release-status{font:12px var(--mono,monospace);color:var(--muted,#a0a89c)}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:10px;background:#0c100e;color:#e7eadf}.warning{margin-top:20px;padding:16px;border-left:3px solid #f0b767;background:#211d15;color:#dfd3b8;line-height:1.65}.product .eyebrow{color:var(--product-accent)}@media(max-width:760px){.product-grid{grid-template-columns:1fr}.download-wrap{margin:40px auto}.product{padding:21px}}
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-content">
-      <a class="logo" href="index.html" aria-label="port8080 home">
-        <span class="logo-icon" aria-hidden="true"></span>
-        <span class="logo-text">port<span class="logo-number">8080</span></span>
-      </a>
-      <nav class="main-nav">
-        <a class="nav-link active" href="index.html">Home</a>
-        <a class="nav-link" href="computer-agent.html">Computer Agent</a>
-        <a class="nav-link" href="port8080.html">Remote Desktop</a>
-        <a class="nav-link" href="ollama.html">Ollama Models</a>
-      </nav>
+  <header class="site-header"><div class="header-content"><a class="logo" href="index.html"><span class="logo-text">port8080</span></a><nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="computer-agent.html">Computer Agent</a><a class="nav-link" href="port8080.html">Remote Desktop</a></nav></div></header>
+  <main class="download-wrap"><p class="eyebrow">TWO DIFFERENT TOOLS</p><h1>Downloads and setup</h1><p>Choose the software you mean. The AI Computer Agent runs a model to operate the host computer. port8080 Remote Desktop lets a person view and control a host from Chrome. They are separate downloads and workflows.</p>
+    <div class="product-grid">
+      <section class="product agent" aria-labelledby="agent-title"><p class="eyebrow">AI COMPUTER CONTROL</p><h2 id="agent-title">Computer Agent</h2><p>Runs an AI agent on the computer you want it to operate. Ollama is an optional model provider; it is not a separate product download on this page.</p><a class="agent-download" href="downloads/computer-agent.zip">Download Computer Agent <span>.zip</span></a><p class="asset-state">Source bundle · Python 3.10+ · macOS, Windows, Linux (Linux requires X11)</p><h3>Run it</h3><ol><li>Download and extract the ZIP.</li><li>On macOS, open Terminal in the extracted folder and run <code>cd computer-agent &amp;&amp; ./start-mac.command</code>.</li><li>On Windows, double-click <code>start-windows.bat</code>.</li><li>On Linux X11, run <code>cd computer-agent &amp;&amp; ./start-linux.sh</code>.</li><li>The launcher creates a Python environment and installs dependencies. Configure your model in the app; Ollama installation is optional and currently separate.</li></ol><p>The current implementation does not support iOS, Android, ChromeOS, or Linux Wayland as host systems. A browser is not required to install the agent; its local UI opens in your default browser.</p><a href="computer-agent.html">Computer Agent details →</a></section>
+      <section class="product remote" aria-labelledby="remote-title"><p class="eyebrow">REMOTE DESKTOP</p><h2 id="remote-title">port8080 Remote Desktop</h2><p>Streams a host computer’s desktop to a viewer in Chrome. These are host installers; the viewer device needs Chrome only.</p><div class="asset-list"><a id="download-mac-arm64" href="#" aria-disabled="true">macOS · Apple silicon <span>Checking release…</span></a><a id="download-mac-intel" href="#" aria-disabled="true">macOS · Intel <span>Checking release…</span></a><a id="download-windows" href="#" aria-disabled="true">Windows · x64 <span>Checking release…</span></a></div><p class="release-status" id="release-status" aria-live="polite">Looking up published release files…</p><h3>Run it</h3><ol><li>Download the package that matches the host computer and extract/open it.</li><li>On Mac, open the included Port8080 folder and run <code>Start Port8080.command</code>.</li><li>On Windows, extract the ZIP and run <code>Start-Port8080.bat</code>.</li><li>Copy the private viewer URL from the host page and open it in Chrome on the viewer.</li></ol><div class="warning">The viewer URL grants control to whoever has it. Share it privately and use Stop access when finished. The current release supports Apple silicon Mac, Intel Mac, and Windows x64 hosts. Other platforms are not currently packaged.</div><a href="port8080.html">Remote Desktop details →</a></section>
     </div>
-  </header>
-
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <div class="page-hero-inner">
-          <span class="page-hero-badge">Downloads & Setup</span>
-          <h1>Get the tools running</h1>
-          <p>Download the host software for your operating system, or browse setup guides for the portal tools.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="overview">
-      <div class="container">
-        <div class="overview-card">
-          <h2>Download Host Software</h2>
-          <p>Each tool requires a host application on the computer you want to reach. The viewer device only needs a Chrome browser.</p>
-
-          <div class="download-grid">
-            <!-- Computer Agent -->
-            <article class="download-card">
-              <div class="platform-symbol" aria-hidden="true">🤖</div>
-              <div class="platform-meta">
-                <span class="platform-name">Computer Agent</span>
-                <span class="platform-detail">AI Computer Control</span>
-              </div>
-              <div class="download-section">
-                <h3>Host Installation</h3>
-                <ol>
-                  <li>Run: <code>cd port8080repo && ./run.command</code></li>
-                  <li>or: <code>venv/bin/python agent.py</code></li>
-                  <li>Browser auto-opens at <code>http://127.0.0.1:8765</code></li>
-                  <li>AI can now see and control your computer</li>
-                </ol>
-                <p><strong>Viewer device:</strong> Any Chrome browser. Open the private link shown in the host window.</p>
-              </div>
-              <a class="download-button" href="computer-agent.html">Open Computer Agent Guide ▶</a>
-              <p class="download-state">Free · Open source · Token-authenticated</p>
-            </article>
-
-            <!-- port8080 Remote Desktop -->
-            <article class="download-card">
-              <div class="platform-symbol" aria-hidden="true">🌐</div>
-              <div class="platform-meta">
-                <span class="platform-name">port8080 Remote Desktop</span>
-                <span class="platform-detail">Mac &amp; Windows</span>
-              </div>
-              <div class="download-section">
-                <h3>Host Quick Start</h3>
-                <ol>
-                  <li>Visit: <a href="https://port8080.dpdns.org/">https://port8080.dpdns.org/</a></li>
-                  <li>No installation — runs in Chrome browser</li>
-                  <li>Start the host on Mac or Windows computer</li>
-                  <li>Open the private link from the host window</li>
-                  <li>Control from any Chrome browser</li>
-                </ol>
-                <h4>macOS</h4>
-                <p>Free source build (avoids unsigned Mac download):</p>
-                <pre>python3 remote.py</pre>
-                <p>Or build from source: <a href="MAC-BUILD.md">MAC-BUILD.md</a></p>
-                <h4>Windows</h4>
-                <p>Release packages coming soon. Currently macOS-focused.</p>
-              </div>
-              <a class="download-button" href="port8080.html">Open Remote Desktop Guide ▶</a>
-              <p class="download-state">Free · No build step · Cloudflare Worker</p>
-            </article>
-
-            <!-- Ollama AI Models -->
-            <article class="download-card">
-              <div class="platform-symbol" aria-hidden="true">🦙</div>
-              <div class="platform-meta">
-                <span class="platform-name">Ollama AI Models</span>
-                <span class="platform-detail">Local LLMs</span>
-              </div>
-              <div class="download-section">
-                <h3>Installation</h3>
-                <ol>
-                  <li>Download from: <a href="https://ollama.ai">https://ollama.ai</a></li>
-                  <li>Install for your OS (macOS, Linux, Windows)</li>
-                  <li>Pull a model: <code>ollama pull phi-3:mini</code></li>
-                  <li>Default: 3.8B params, instant setup</li>
-                </ol>
-                <h3>Usage with Computer-Agent</h3>
-                <p>Configure during agent startup:</p>
-                <ul>
-                  <li>Choice [1]: Easy Ollama setup</li>
-                  <li>Agent uses: <code>ollama://phi-3:mini</code></li>
-                  <li>More capable models: specify version tag</li>
-                </ul>
-              </div>
-              <a class="download-button" href="https://ollama.ai" target="_blank" rel="noopener">Download Ollama ▶</a>
-              <p class="download-state">Free · Local · Private</p>
-            </article>
-          </div>
-
-          <div class="download-section" style="grid-column: 1 / -1;">
-            <h3>Setup Guides</h3>
-            <ul>
-              <li><a href="README.md">port8080 repo README</a> — Full project overview</li>
-              <li><a href="#">How It Works</a> — Three-step process</li>
-              <li><a href="#">AMS Format</a> — Automated Movement String</li>
-              <li><a href="#">Model Selection</a> — Phase 3 wizard</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq-wrap">
-      <div class="faq-section">
-        <div class="section-head">
-          <p class="eyebrow">GOOD TO KNOW</p>
-          <h2>Before you start.</h2>
-        </div>
-        <div class="faq-grid">
-          <article>
-            <h3>Do I need to install anything?</h3>
-            <p>No! All viewer tools run in your browser. The host computer needs the agent software, but the control device just needs Chrome.</p>
-          </article>
-          <article>
-            <h3>Is the link safe to post publicly?</h3>
-            <p>No. The active link grants control of the host to anyone who has it. Only share it with someone you trust.</p>
-          </article>
-          <article>
-            <h3>Do the tools work on every network?</h3>
-            <p>Some networks block direct WebRTC connections. The portal's first release may not connect on those networks.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-content">
-      <a class="logo logo-white" href="index.html" aria-label="port8080 home">
-        <span class="logo-icon" aria-hidden="true"></span>
-        <span class="logo-text">port<span class="logo-number">8080</span></span>
-      </a>
-      <span>Software Tools Portal, on your terms.</span>
-      <span>•</span>
-      <a href="https://github.com/webdev99-cyber/port8080repo" target="_blank" rel="noopener">GitHub</a>
-      <span>•</span>
-      <a href="#downloads">Downloads</a>
-    </div>
-  </footer>
-
-  <script src="app.js" defer></script>
-</body>
-</html>
+  </main><footer class="site-footer"><div class="footer-content"><a class="logo" href="index.html"><span class="logo-text">port8080</span></a><a href="index.html">Home</a><a href="computer-agent.html">Computer Agent</a><a href="port8080.html">Remote Desktop</a></div></footer>
+  <script>
+  (()=>{const cfg={repo:'webdev99-cyber/port8080repo',assets:{'mac-arm64':'Port8080-macOS-arm64.dmg','mac-intel':'Port8080-macOS-x64.dmg',windows:'Port8080-Windows-x64.zip'}};const status=document.querySelector('#release-status');fetch(`https://api.github.com/repos/${cfg.repo}/releases/latest`,{headers:{Accept:'application/vnd.github+json'}}).then(r=>{if(!r.ok)throw Error('Release lookup failed');return r.json()}).then(release=>{for(const [id,name] of Object.entries(cfg.assets)){const a=document.querySelector(`#download-${id}`),asset=release.assets.find(x=>x.name===name);if(!asset){a.querySelector('span').textContent='Not in latest release';continue}a.href=asset.browser_download_url;a.setAttribute('aria-disabled','false');a.querySelector('span').textContent=`${(asset.size/1048576).toFixed(1)} MB`}status.textContent=`Release ${release.tag_name} · `;const link=document.createElement('a');link.href=release.html_url;link.textContent='all files and release notes';link.rel='noopener';status.append(link)}).catch(()=>{status.textContent='Release downloads could not be checked. Use the GitHub releases page.';const a=document.createElement('a');a.href=`https://github.com/${cfg.repo}/releases/latest`;a.textContent=' Open releases';status.append(a)})})();
+  </script>
+</body></html>

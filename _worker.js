@@ -11,7 +11,8 @@ const PORTAL_FILES = new Set([
   "computer-agent.html",
   "port8080.html",
   "ollama.html",
-  "downloads.html"
+  "downloads.html",
+  "downloads/computer-agent.zip"
 ]);
 
 // Legacy set (original single-tool site)
@@ -30,32 +31,13 @@ const TYPES = {
   "app.js": "text/javascript; charset=utf-8",
   "site-config.json": "application/json; charset=utf-8",
   "favicon.svg": "image/svg+xml",
+  "downloads.html": "text/html; charset=utf-8",
+  "downloads/computer-agent.zip": "application/zip",
   "computer-agent.html": "text/html; charset=utf-8",
   "port8080.html": "text/html; charset=utf-8",
   "ollama.html": "text/html; charset=utf-8",
   "MAC-BUILD.md": "text/markdown; charset=utf-8",
 };
-
-function getFileSet(pathname) {
-  // Normalize: Cloudflare Pages "Pretty URLs" strips .html
-  if (pathname.endsWith(".html")) {
-    pathname = pathname.slice(0, -5);
-  }
-  // Also handle root
-  if (pathname === "" || pathname === "/") {
-    return PORTAL_FILES;
-  }
-  // Check portal files (without .html since we just normalized)
-  if (
-    pathname === "index" ||
-    pathname === "computer-agent" ||
-    pathname === "port8080" ||
-    pathname === "ollama"
-  ) {
-    return PORTAL_FILES;
-  }
-  return LEGACY_FILES;
-}
 
 export default {
   async fetch(request) {
@@ -67,15 +49,16 @@ export default {
       });
     }
 
-    let file = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
+    let file = url.pathname.replace(/^\/+|\/+$/g, "");
     try {
       file = decodeURIComponent(file);
     } catch {
       return new Response("Not found", { status: 404 });
     }
 
-    const fileSet = getFileSet(url.pathname);
-    if (!fileSet.has(file)) return new Response("Not found", { status: 404 });
+    if (file === "") file = "index.html";
+    else if (!file.includes(".")) file += ".html";
+    if (!PORTAL_FILES.has(file)) return new Response("Not found", { status: 404 });
 
     const upstream = `https://raw.githubusercontent.com/${REPOSITORY}/${BRANCH}/${file}`;
     const response = await fetch(upstream, {
