@@ -2,7 +2,7 @@
 Type=Application
 Name=Computer Agent
 Comment=Open your AI computer assistant
-Exec=/bin/sh -c 'cd "$(dirname "%k")" && ./start-linux.sh'
+Exec=/bin/sh -c "cd \"$(dirname \"$1\")\" && ./start-linux.sh" _ %k
 Icon=computer
 Terminal=false
 Categories=Utility;

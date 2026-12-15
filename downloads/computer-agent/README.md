@@ -4,14 +4,11 @@ Computer Agent lets an AI help with tasks on this computer. It runs locally and 
 
 ## Start the app
 
-1. Download and extract the Computer Agent ZIP.
-2. Open the launcher for your computer:
-   - **Mac:** `Start Computer Agent.app`
-   - **Windows:** `Start Computer Agent.vbs`
-   - **Linux X11:** `Computer-Agent.desktop`
-3. In the app, choose **Use Ollama** for an automatic local setup, or **I already have an AI key** to connect a service you use.
+1. Download Computer Agent. The downloads page detects your computer and chooses its package.
+2. Open the ZIP and start Computer Agent from the first window.
+3. In the app, choose **Use Ollama** for automatic local setup, or **I already have an AI key** to connect a service you use.
 
-Computer Agent detects an existing Ollama setup and opens straight to chat. If Ollama is missing, one click installs it and downloads a vision model for the assistant (about 2 GB). Keep the app open while this finishes.
+If Python is missing, the launcher downloads and installs it automatically. Mac asks you to approve the installation; Windows installs it for your account; Linux opens its system permission prompt. Computer Agent detects an existing Ollama setup and opens straight to chat. If Ollama is missing, one click installs it and downloads a vision model for the assistant (about 2 GB). Keep the app open while this finishes.
 
 On Mac, allow Computer Agent to use Screen Recording and Accessibility when macOS asks. This lets it see and control your screen. The agent currently supports Mac, Windows, and Linux X11. Linux Wayland, phones, and Chromebooks are not supported as host computers.
 

@@ -12,7 +12,10 @@ const PORTAL_FILES = new Set([
   "port8080.html",
   "ollama.html",
   "downloads.html",
-  "downloads/computer-agent.zip"
+  "downloads/computer-agent.zip",
+  "downloads/computer-agent-macos.zip",
+  "downloads/computer-agent-windows.zip",
+  "downloads/computer-agent-linux.zip"
 ]);
 
 // Legacy set (original single-tool site)
@@ -33,6 +36,9 @@ const TYPES = {
   "favicon.svg": "image/svg+xml",
   "downloads.html": "text/html; charset=utf-8",
   "downloads/computer-agent.zip": "application/zip",
+  "downloads/computer-agent-macos.zip": "application/zip",
+  "downloads/computer-agent-windows.zip": "application/zip",
+  "downloads/computer-agent-linux.zip": "application/zip",
   "computer-agent.html": "text/html; charset=utf-8",
   "port8080.html": "text/html; charset=utf-8",
   "ollama.html": "text/html; charset=utf-8",
