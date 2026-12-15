@@ -44,5 +44,5 @@ exit /b 1
 powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Computer Agent did not start. Close any other Computer Agent windows and try again. Startup details are in your .computer-agent folder.','Computer Agent')" >nul 2>&1
 exit /b 1
 :port_conflict
-powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Computer Agent could not safely refresh because another program is using its local app port. Close that program and try again.','Computer Agent')" >nul 2>&1
+powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Computer Agent could not free its local app port. Check the startup log in your .computer-agent folder, then try again.','Computer Agent')" >nul 2>&1
 exit /b 1
