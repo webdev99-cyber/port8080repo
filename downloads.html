@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>port8080 — Downloads & Setup Instructions</title>
+  <meta name="theme-color" content="#101310">
+  <meta property="og:title" content="port8080 — Downloads & Setup">
+  <meta property="og:description" content="Setup instructions for software tools">
+  <meta property="og:url" content="https://port8080.dpdns.org/downloads">
+  <link rel="canonical" href="https://port8080.dpdns.org/downloads">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="https://port8080.dpdns.org/" target="_blank" rel="noopener">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>port<span class="brand-number">8080</span></span>
+    </a>
+    <nav aria-label="Back navigation">
+      <a href="https://port8080.dpdns.org/" target="_blank" rel="noopener">← Portal</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="downloads wrap">
+      <div class="download-copy">
+        <p class="eyebrow">DOWNLOADS & SETUP INSTRUCTIONS</p>
+        <h2>Get the tools running in your browser</h2>
+        <p>All tools on this portal are static websites served from Cloudflare Workers. No installation needed — just open the link.</p>
+      </div>
+
+      <div class="download-grid">
+        <article class="download-card">
+          <div class="platform-symbol" aria-hidden="true">🤖</div>
+          <div class="platform-meta">
+            <span class="platform-name">Computer Agent</span>
+            <span class="platform-detail">AI Computer Control</span>
+          </div>
+          <div class="download-section">
+            <h3>Easy Installation</h3>
+            <ol>
+              <li>Run: <code>cd port8080repo && ./run.command</code></li>
+              <li>or: <code>venv/bin/python agent.py</code></li>
+              <li>Browser auto-opens at <code>http://127.0.0.1:8765</code></li>
+              <li>AI can now see and control your computer</li>
+            </ol>
+            <h3>AI Model Setup</h3>
+            <p>Choose at startup:</p>
+            <ul>
+              <li><b>EASY:</b> Install Ollama from <a href="https://ollama.ai">https://ollama.ai</a>, run <code>ollama pull phi-3:mini</code>, configure with <code>ollama://phi-3:mini</code>.</li>
+              <li><b>DETAILED:</b> Get API key from OpenRouter, OpenAI, Anthropic, or Google during agent startup.</li>
+              <li><b>SKIP:</b> Run in demo mode without AI model.</li>
+            </ul>
+          </div>
+          <a class="download-button" href="https://port8080.dpdns.org/">Open Computer Agent ▶</a>
+          <p class="download-state">Free · Open source · Token-authenticated</p>
+        </article>
+
+        <article class="download-card">
+          <div class="platform-symbol" aria-hidden="true">🌐</div>
+          <div class="platform-meta">
+            <span class="platform-name">port8080 Remote Desktop</span>
+            <span class="platform-detail">Mac &amp; Windows</span>
+          </div>
+          <div class="download-section">
+            <h3>Quick Start</h3>
+            <ol>
+              <li>Visit: <a href="https://port8080.dpdns.org/">https://port8080.dpdns.org/</a></li>
+              <li>No installation — runs in Chrome browser</li>
+              <li>Start the host on Mac or Windows computer</li>
+              <li>Open the private link from the host window</li>
+              <li>Control from any Chrome browser</li>
+            </ol>
+            <h3>Host Setup</h3>
+            <h4>macOS</h4>
+            <p>Free source build: <code>python3 remote.py</code></p>
+            <h4>Windows</h4>
+            <p>Release packages coming soon.</p>
+          </div>
+          <a class="download-button" href="https://port8080.dpdns.org/">Open Remote Desktop ▶</a>
+          <p class="download-state">Free · No build step · Cloudflare Worker</p>
+        </article>
+
+        <article class="download-card">
+          <div class="platform-symbol" aria-hidden="true">🦙</div>
+          <div class="platform-meta">
+            <span class="platform-name">Ollama AI Models</span>
+            <span class="platform-detail">Local LLMs</span>
+          </div>
+          <div class="download-section">
+            <h3>Installation</h3>
+            <ol>
+              <li>Download from: <a href="https://ollama.ai">https://ollama.ai</a></li>
+              <li>Install for your OS</li>
+              <li>Pull a model: <code>ollama pull phi-3:mini</code></li>
+              <li>Default: 3.8B params, instant setup</li>
+            </ol>
+            <h3>Usage with Computer-Agent</h3>
+            <p>Configure during agent startup - Choice [1] for Easy.</p>
+          </div>
+          <a class="download-button" href="https://ollama.ai">Download Ollama ▶</a>
+          <p class="download-state">Free · Local · Private</p>
+        </article>
+
+        <article class="download-card">
+          <div class="platform-symbol" aria-hidden="true">📚</div>
+          <div class="platform-meta">
+            <span class="platform-name">Documentation</span>
+            <span class="platform-detail">Guides &amp; References</span>
+          </div>
+          <div class="download-section">
+            <ul>
+              <li><a href="README.md">port8080 repo README</a></li>
+              <li><a href="#how">How It Works</a></li>
+              <li><a href="#ams">AMS Format</a></li>
+              <li><a href="#model-setup">Model Selection</a></li>
+            </ul>
+          </div>
+          <a class="download-button" href="https://port8080.dpdns.org/">Open Docs ▶</a>
+          <p class="download-state">Free · Open source · Community driven</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq-wrap">
+      <div class="faq-section">
+        <p class="eyebrow">GOOD TO KNOW</p>
+        <h2>Before you start.</h2>
+        <div class="faq-grid">
+          <article><h3>Do I need to install anything?</h3><p>No! All tools run in your browser. The host computer needs the agent software, but the viewer device just needs Chrome.</p></article>
+          <article><h3>Is the link safe to post publicly?</h3><p>No. The active link grants control of the host to anyone who has it. Only share it with someone you trust.</p></article>
+          <article><h3>Do the tools work on every network?</h3><p>Some networks block direct WebRTC connections. The portal's first release may not connect on those networks.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="https://port8080.dpdns.org/" target="_blank" rel="noopener">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>port<span class="brand-number">8080</span></span>
+      </a>
+      <span>Software Tools Portal, on your terms.</span>
+      <span>•</span>
+      <a href="https://github.com/webdev99-cyber/port8080repo">GitHub</a>
+      <span>•</span>
+      <a href="#downloads">Downloads</a>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
