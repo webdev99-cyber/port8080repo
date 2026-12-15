@@ -1,10 +1,30 @@
 # Computer Agent
 
-1. Dependencies are already installed in `venv/`. To use a different Python, install them with `pip install -r requirements.txt` (pywebview is optional; without it the chat opens in your browser).
-2. Run `./run.command` (or `venv/bin/python agent.py`). Do **not** use system `python3` — it does not have `pyautogui`, so mouse, keyboard and screenshot tools will fail. Shell and file tools still work in either environment.
-3. Open Settings (gear), paste an API key, press Connect, pick a vision-capable model.
+This is the AI Computer Agent: a local application that lets a configured AI model use this computer's screen, mouse, keyboard and shell tools. It is separate from port8080 Remote Desktop.
 
-macOS: allow your terminal under System Settings > Privacy & Security > Accessibility and Screen Recording.
-Linux: needs an X11 session (Wayland is not supported by pyautogui).
-Emergency stop: slam the mouse into the top-left corner of the screen, or press Stop in the chat.
-Settings and chats are stored in ~/.computer-agent/store.json (includes your API keys).
+## Requirements
+
+- Python 3.10 or newer and internet access for the first dependency install.
+- macOS or Windows desktop, or Linux with an X11 session. Wayland, iOS, Android and ChromeOS are not supported as hosts.
+- A model provider configured in the app. Hosted providers require your own API key. Ollama is optional and is not bundled.
+
+## Start
+
+Extract the ZIP first. Keep the files in the `computer-agent` folder together.
+
+- **macOS:** Open Terminal in the extracted folder and run `./start-mac.command`. Approve Accessibility and Screen Recording access for Terminal if macOS prompts, then restart the agent.
+- **Windows:** Double-click `start-windows.bat`. It uses the Python Launcher (`py -3`); install Python 3 from python.org if that command is missing.
+- **Linux X11:** Install your distribution's Python venv/Tk and clipboard dependencies (for Debian/Ubuntu: `sudo apt install python3-venv python3-tk xclip`), then run `./start-linux.sh` in a terminal.
+
+Each launcher creates a private `.venv`, installs `requirements.txt`, and starts `agent.py`. The UI opens at `http://127.0.0.1:8765`. Settings and chats are stored in `~/.computer-agent/store.json`; this includes provider API keys.
+
+## Safety
+
+Computer Agent can run shell commands and control your desktop. Review the configured approval mode, keep the local UI bound to localhost, and do not expose port 8765 to the internet. Use Stop in the chat UI to stop the current model run. PyAutoGUI also has a pointer-corner failsafe for individual GUI actions.
+
+## Troubleshooting
+
+- If installation fails, use Python 3.10–3.13 and rerun the matching launcher.
+- On macOS, grant Accessibility and Screen Recording permissions to the terminal app used to launch the agent.
+- On Linux, verify you are in an X11 session and have `python3-tk` plus `xclip` or `xsel` installed.
+- Open `http://127.0.0.1:8765` manually if the browser does not open automatically.

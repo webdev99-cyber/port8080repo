@@ -1,4 +1,3 @@
 pyautogui
 pillow
 pyperclip
-aiohttp

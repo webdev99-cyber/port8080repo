@@ -233,31 +233,6 @@ def act(name, a):
     elif name == 'scroll': pyautogui.scroll((1 if a.get('direction') == 'up' else -1) * int(a.get('clicks', 5)))
     time.sleep(0.3); return {'text': 'Done. Screenshot attached.', 'image': screenshot()}
 
-# Phase 3: Model setup instructions
-def phase3_wizard():
-    print("\\n  AI Model Setup (Phase 3)")
-    print("  [1] EASY: Ollama + phi-3:mini  (instant, out-of-the-box)")
-    print("      • Get Ollama: https://ollama.ai")
-    print("      • Run:     ollama pull phi-3:mini")
-    print("      • ~3.8B params, 'a little dumber' but instant")
-    print()
-    print("  [2] DETAILED: API key config")
-    print("  [1] OpenRouter  [2] OpenAI  [3] Anthropic  [4] Google  [5] Custom")
-    print("  [0] SKIP: Demo mode (no AI)")
-    print()
-    choice = input("Choice [1-0]: ").strip() if sys.stdin.isatty() else "0"
-    print()
-    if choice == '1':
-        print("  Easy: Install Ollama, then: ollama pull phi-3:mini")
-        print("  Use: ollama://phi-3:mini")
-    elif choice == '2':
-        print("  Detailed: Get API key from chosen provider")
-        c = input("Provider [1-5]: ").strip() if sys.stdin.isatty() else "0"
-        providers = {'1':'OpenRouter','2':'OpenAI','3':'Anthropic','4':'Google','5':'Custom'}
-        if c in providers: print(f"  Set API key for {providers[c]}")
-    else:
-        print("  Skipping - demo mode")
-
 # Entry point
 def run_agent(port, minutes, auto_ui):
     from http.server import ThreadingHTTPServer
@@ -287,24 +262,7 @@ def main():
     args = parser.parse_args()
     if args.minutes < 1: sys.exit("--minutes must be at least 1")
 
-    print("[phase 1] Easy installation mode...")
-    # bootstrap would go here
-
-    print("\\n  Phase 3: AI Model Selection")
-    print("  Choose option:")
-    print("    [1] Easy Ollama  [2] Detailed API  [0] Skip")
-    choice = input("Enter [1-0]: ").strip() if sys.stdin.isatty() else "0"
-    print()
-
-    if choice == '1':
-        print("  Install Ollama from https://ollama.ai")
-        print("  Then: ollama pull phi-3:mini")
-        print("  Use: ollama://phi-3:mini")
-    elif choice == '2':
-        print("  Get API key from: OpenRouter, OpenAI, Anthropic, Google, Custom")
-        c = input("Choice [1-5]: ").strip() if sys.stdin.isatty() else "0"
-        if c in "12345": print(f"  Configure {providers.get(c,c)} API key")
-    # else: demo mode
+    print("[setup] Configure your provider and model in the app Settings after it opens.")
 
     run_agent(args.port, args.minutes, auto_ui=not args.no_ui)
 
