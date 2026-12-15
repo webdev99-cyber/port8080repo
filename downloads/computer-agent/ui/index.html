@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Computer Agent</title>
-  <link rel="stylesheet" href="style.css?v=2.3">
+  <link rel="stylesheet" href="style.css?v=2.4">
 </head>
 <body>
   <header id="appHeader" hidden>
@@ -12,6 +12,7 @@
     <span class="grow"></span>
     <button id="newChat" title="New chat" aria-label="New chat">+</button>
     <button id="themeBtn" aria-label="Change theme">◐</button>
+    <button id="devLogsButton" title="Developer logs" aria-label="Developer logs" hidden>Logs</button>
     <button id="gear" title="Settings" aria-label="Settings">⚙</button>
   </header>
 
@@ -91,8 +92,13 @@
     </section></details>
     <button id="back">Back to chat</button>
   </main>
+  <main id="devLogsView" hidden>
+    <h2>Developer logs</h2><p class="mut">Recent Computer Agent startup and application messages.</p>
+    <div class="row"><button id="refreshLogs" type="button">Refresh</button><button id="copyLogs" class="sec" type="button">Copy logs</button><button id="closeLogs" class="sec" type="button">Back to chat</button></div>
+    <p id="logStatus" class="mut" role="status" aria-live="polite"></p><pre id="developerLogs" class="developer-logs">Loading logs…</pre>
+  </main>
   <dialog id="confirmBox"><p id="confirmText"></p><details><summary>See what it wants to do</summary><pre id="confirmDetails"></pre></details><div class="row"><button id="allow">Allow</button><button id="deny" class="sec">Don't allow</button></div></dialog>
-  <script type="module" src="app.js?v=2.3"></script>
+  <script type="module" src="app.js?v=2.4"></script>
   <script>
     setTimeout(() => {
       const boot = document.getElementById('bootView');

@@ -1,6 +1,7 @@
 @echo off
 cd /d "%~dp0"
-set "LOG=%TEMP%\computer-agent-start.log"
+set "LOG=%USERPROFILE%\.computer-agent\launch.log"
+if not exist "%USERPROFILE%\.computer-agent" mkdir "%USERPROFILE%\.computer-agent" >nul 2>&1
 set "PYTHON_EXE="
 if exist "%LOCALAPPDATA%\Programs\ComputerAgent\Python313\python.exe" set "PYTHON_EXE=%LOCALAPPDATA%\Programs\ComputerAgent\Python313\python.exe"
 if not defined PYTHON_EXE (
@@ -22,7 +23,7 @@ if not exist ".venv\Scripts\python.exe" (
 )
 .venv\Scripts\python.exe -c "import pyautogui, PIL, pyperclip" >nul 2>&1
 if errorlevel 1 (
-  .venv\Scripts\python.exe -m pip install --quiet -r requirements.txt >"%LOG%" 2>&1
+  .venv\Scripts\python.exe -m pip install --quiet -r requirements.txt >>"%LOG%" 2>&1
   if errorlevel 1 goto setup_failed
 )
 start "" /B ".venv\Scripts\pythonw.exe" silent.py

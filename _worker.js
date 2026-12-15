@@ -15,7 +15,12 @@ const PORTAL_FILES = new Set([
   "downloads/computer-agent.zip",
   "downloads/computer-agent-macos.zip",
   "downloads/computer-agent-windows.zip",
-  "downloads/computer-agent-linux.zip"
+  "downloads/computer-agent-linux.zip",
+  "downloads/computer-agent-windows.bat",
+  "downloads/computer-agent-windows-beta.bat",
+  "downloads/computer-agent-macos-beta.zip",
+  "downloads/computer-agent-windows-beta.zip",
+  "downloads/computer-agent-linux-beta.zip"
 ]);
 
 // Legacy set (original single-tool site)
@@ -39,6 +44,11 @@ const TYPES = {
   "downloads/computer-agent-macos.zip": "application/zip",
   "downloads/computer-agent-windows.zip": "application/zip",
   "downloads/computer-agent-linux.zip": "application/zip",
+  "downloads/computer-agent-windows.bat": "application/octet-stream",
+  "downloads/computer-agent-windows-beta.bat": "application/octet-stream",
+  "downloads/computer-agent-macos-beta.zip": "application/zip",
+  "downloads/computer-agent-windows-beta.zip": "application/zip",
+  "downloads/computer-agent-linux-beta.zip": "application/zip",
   "computer-agent.html": "text/html; charset=utf-8",
   "port8080.html": "text/html; charset=utf-8",
   "ollama.html": "text/html; charset=utf-8",

@@ -24,8 +24,9 @@ def add_text(archive, name, contents, mode=0o644):
     archive.writestr(info, contents)
 
 
-def build(platform, launcher, start_file, instructions):
-    filename = DOWNLOADS / f"computer-agent-{platform}.zip"
+def build(platform, launcher, start_file, instructions, developer=False):
+    suffix = "-beta" if developer else ""
+    filename = DOWNLOADS / f"computer-agent-{platform}{suffix}.zip"
     root = Path()
     with ZipFile(filename, "w", ZIP_DEFLATED) as archive:
         add_text(archive, (root / "README.txt").as_posix(), instructions)
@@ -35,6 +36,8 @@ def build(platform, launcher, start_file, instructions):
                 add_tree(archive, source, root / "computer-agent" / name)
             else:
                 add_file(archive, source, root / "computer-agent" / name)
+        if developer:
+            add_text(archive, "computer-agent/developer.flag", "beta\n")
         add_file(archive, SOURCE / start_file, root / "computer-agent" / start_file)
 
         if launcher == "mac":
@@ -82,3 +85,9 @@ build(
     "Computer Agent for Linux X11\n\nOpen Computer Agent.desktop. It sets itself up and opens the app in your browser. If Python is missing, Computer Agent asks Linux to install it. Approve the system prompt to continue.\n\nChoose Use Ollama for automatic AI setup. Linux Wayland is not supported.\n",
 )
 build_all_in_one()
+for platform, launcher, start_file, instructions in (
+    ("macos", "mac", "start-mac.command", "Computer Agent for Mac (Developer Beta)\n\nOpen Start Computer Agent.app.\n"),
+    ("windows", "windows", "start-windows.bat", "Computer Agent for Windows (Developer Beta)\n\nDouble-click Start Computer Agent.exe.\n"),
+    ("linux", "linux", "start-linux.sh", "Computer Agent for Linux (Developer Beta)\n\nOpen Computer Agent.desktop.\n"),
+):
+    build(platform, launcher, start_file, instructions, developer=True)

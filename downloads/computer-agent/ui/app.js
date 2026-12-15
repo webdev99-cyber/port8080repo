@@ -1,4 +1,4 @@
-import { PROVIDERS, listModels, chat } from './providers.js?v=2.3';
+import { PROVIDERS, listModels, chat } from './providers.js?v=2.4';
 
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -12,7 +12,8 @@ let cfg, chats = [], curId, busy = false, stopped = false, error = '';
 const save = () => fetch('/store', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cfg, chats, curId }) });
 const cur = () => chats.find((c) => c.id === curId);
 const prov = (id = cfg.provider) => (cfg.providers[id] ||= { key: '', base: '', model: PROVIDERS[id].model, models: [] });
-const showView = (v) => { $('bootView').hidden = v !== 'boot'; $('chatView').hidden = v !== 'chat'; $('settingsView').hidden = v !== 'settings'; $('setupView').hidden = v !== 'setup'; $('appHeader').hidden = v === 'setup' || v === 'boot'; $('drawer').hidden = true; };
+const showView = (v) => { $('bootView').hidden = v !== 'boot'; $('chatView').hidden = v !== 'chat'; $('settingsView').hidden = v !== 'settings'; $('setupView').hidden = v !== 'setup'; $('devLogsView').hidden = v !== 'logs'; $('appHeader').hidden = v === 'setup' || v === 'boot'; $('drawer').hidden = true; };
+async function loadDeveloperLogs() { $('logStatus').textContent = 'Refreshing…'; try { const r = await fetch('/logs'); if (!r.ok) throw new Error('Could not load logs.'); $('developerLogs').textContent = await r.text(); $('logStatus').textContent = 'Updated just now'; } catch (e) { $('logStatus').textContent = e.message; } }
 
 // ---------- computer tools ----------
 const INT = { type: 'integer' }, STR = { type: 'string' };
@@ -298,6 +299,10 @@ $('model').onchange = () => { prov().model = $('model').value.trim(); save(); };
 $('themeBtn').onclick = () => { const T = ['system', 'light', 'dark']; cfg.theme = T[(T.indexOf(cfg.theme) + 1) % 3]; applyTheme(); buildSettings(); syncHeader(); save(); };
 $('gear').onclick = () => showView($('settingsView').hidden ? 'settings' : 'chat');
 $('back').onclick = () => { syncHeader(); showView('chat'); };
+$('devLogsButton').onclick = () => { showView('logs'); loadDeveloperLogs(); };
+$('refreshLogs').onclick = loadDeveloperLogs;
+$('closeLogs').onclick = () => showView('chat');
+$('copyLogs').onclick = async () => { try { await navigator.clipboard.writeText($('developerLogs').textContent); $('logStatus').textContent = 'Logs copied'; } catch { $('logStatus').textContent = 'Could not copy logs'; } };
 $('newChat').onclick = newChat;
 $('hist').onclick = () => {
   showView('chat');
@@ -324,6 +329,8 @@ $('stop').onclick = () => { stopped = true; };
 // ---------- start ----------
 (async () => {
   try {
+    const build = await (await fetch('/build-info')).json();
+    $('devLogsButton').hidden = !build.developer;
     const s = await (await fetch('/store')).json();
     cfg = { ...DEFAULTS, ...s.cfg, providers: s.cfg?.providers || {} };
     chats = s.chats || []; curId = s.curId;

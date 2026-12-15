@@ -1,0 +1,10 @@
+@echo off
+setlocal
+set "CA_PACKAGE=computer-agent-windows-beta.zip"
+set "CA_ROOT=%LOCALAPPDATA%\Computer Agent"
+set "CA_STAGE=%TEMP%\ComputerAgent-%RANDOM%-%RANDOM%"
+set "CA_ZIP=%TEMP%\ComputerAgent-%RANDOM%-%RANDOM%.zip"
+set "CA_LOG=%USERPROFILE%\.computer-agent\launch.log"
+if not exist "%USERPROFILE%\.computer-agent" mkdir "%USERPROFILE%\.computer-agent" >nul 2>&1
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; try { [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; New-Item -ItemType Directory -Force -Path $env:CA_ROOT,$env:CA_STAGE | Out-Null; Invoke-WebRequest -UseBasicParsing -Uri ('https://port8080.dpdns.org/downloads/'+$env:CA_PACKAGE) -OutFile $env:CA_ZIP; Expand-Archive -LiteralPath $env:CA_ZIP -DestinationPath $env:CA_STAGE -Force; Copy-Item -Path (Join-Path $env:CA_STAGE 'computer-agent\*') -Destination (Join-Path $env:CA_ROOT 'computer-agent') -Recurse -Force; Set-Content -Path (Join-Path $env:CA_ROOT 'computer-agent\developer.flag') -Value 'beta'; Start-Process -FilePath (Join-Path $env:CA_ROOT 'computer-agent\start-windows.bat') -WorkingDirectory (Join-Path $env:CA_ROOT 'computer-agent') -WindowStyle Hidden } catch { New-Item -ItemType Directory -Force -Path (Split-Path $env:CA_LOG) | Out-Null; Add-Content -Path $env:CA_LOG -Value ('[installer] '+($_ | Out-String)); if (Test-Path (Join-Path $env:CA_ROOT 'computer-agent\start-windows.bat')) { Start-Process -FilePath (Join-Path $env:CA_ROOT 'computer-agent\start-windows.bat') -WorkingDirectory (Join-Path $env:CA_ROOT 'computer-agent') -WindowStyle Hidden } else { Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Computer Agent could not finish downloading. Check your internet connection and try again. Details are saved in your .computer-agent folder.','Computer Agent') | Out-Null } } finally { Remove-Item $env:CA_ZIP -Force -ErrorAction SilentlyContinue; Remove-Item $env:CA_STAGE -Recurse -Force -ErrorAction SilentlyContinue }"
+endlocal

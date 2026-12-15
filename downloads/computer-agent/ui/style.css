@@ -9,6 +9,9 @@ header strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; 
 .grow { flex: 1; }
 main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 13px; position: relative; }
 #settingsView { overflow-y: auto; display: block; }
+#devLogsView { overflow-y: auto; display: block; }
+#devLogsView[hidden] { display: none; }
+.developer-logs { white-space: pre-wrap; overflow-wrap: anywhere; max-height: calc(100vh - 190px); overflow: auto; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); font: 12px/1.55 ui-monospace, monospace; }
 #settingsView[hidden], #chatView[hidden] { display: none; }
 h2 { font-size: 14px; margin: 14px 0 4px; }
 h3 { font-size: 13px; margin: 0; }

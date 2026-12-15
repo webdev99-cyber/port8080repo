@@ -355,6 +355,19 @@ class H(BaseHTTPRequestHandler):
             models = _ollama_models() if running else []
             state = _ollama_state()
             return self.send(200, {**state, 'installed': bool(_ollama_binary() or _ollama_app() or running), 'running': running, 'models': models, 'availableModel': _preferred_ollama_model(models)})
+        if path == '/build-info':
+            if not self.authed(): return self.send(403, {})
+            return self.send(200, {'developer': (Path(__file__).parent / 'developer.flag').exists()})
+        if path == '/logs':
+            if not self.authed(): return self.send(403, {})
+            log_dir = Path.home() / '.computer-agent'
+            paths = [log_dir / 'launch.log', log_dir / 'agent.log']
+            chunks = []
+            for log_path in paths:
+                if log_path.exists():
+                    try: chunks.append(f'--- {log_path.name} ---\n' + log_path.read_text(errors='replace')[-30000:])
+                    except OSError as e: chunks.append(f'--- {log_path.name}: {e} ---')
+            return self.send(200, '\n\n'.join(chunks) or 'No log entries yet.', 'text/plain; charset=utf-8')
         name = 'index.html' if path == '/' else path.lstrip('/')
         if name not in TYPES: return self.send(404, {})
         cookie = {'set-cookie': f't={TOKEN}; HttpOnly; SameSite=Strict; Path=/'} if name == 'index.html' else {}
