@@ -371,7 +371,11 @@ class H(BaseHTTPRequestHandler):
         name = 'index.html' if path == '/' else path.lstrip('/')
         if name not in TYPES: return self.send(404, {})
         cookie = {'set-cookie': f't={TOKEN}; HttpOnly; SameSite=Strict; Path=/'} if name == 'index.html' else {}
-        self.send(200, (UI / name).read_bytes(), TYPES[name], cookie)
+        content = (UI / name).read_bytes()
+        if name == 'index.html':
+            build = b'developer' if (Path(__file__).parent / 'developer.flag').exists() else b'standard'
+            content = content.replace(b'__COMPUTER_AGENT_BUILD__', build)
+        self.send(200, content, TYPES[name], cookie)
     def do_POST(self):
         if not self.authed() or 'application/json' not in (self.headers.get('content-type') or ''):
             return self.send(403, {'error': 'forbidden'})
