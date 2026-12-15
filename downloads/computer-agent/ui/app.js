@@ -1,4 +1,4 @@
-import { PROVIDERS, listModels, chat } from './providers.js?v=2.4';
+import { PROVIDERS, listModels, chat } from './providers.js?v=2.5';
 
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -7,13 +7,15 @@ const md = (s) => esc(s).replace(/```(?:\w+)?\n([\s\S]*?)\n?```/g, '<pre>$1</pre
 
 const DEFAULTS = { provider: 'anthropic', theme: 'system', system: '', temp: '', max: 4096, ask: 'risky', tools: true, providers: {} };
 const ENDPOINT_PROVIDERS = new Set(['custom', 'ollama']);
-let cfg, chats = [], curId, busy = false, stopped = false, error = '';
+let cfg, chats = [], curId, busy = false, stopped = false, error = '', developerBuild = false, bootLogTimer;
 
 const save = () => fetch('/store', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cfg, chats, curId }) });
 const cur = () => chats.find((c) => c.id === curId);
 const prov = (id = cfg.provider) => (cfg.providers[id] ||= { key: '', base: '', model: PROVIDERS[id].model, models: [] });
-const showView = (v) => { $('bootView').hidden = v !== 'boot'; $('chatView').hidden = v !== 'chat'; $('settingsView').hidden = v !== 'settings'; $('setupView').hidden = v !== 'setup'; $('devLogsView').hidden = v !== 'logs'; $('appHeader').hidden = v === 'setup' || v === 'boot'; $('drawer').hidden = true; };
+const showView = (v) => { $('bootView').hidden = v !== 'boot'; $('chatView').hidden = v !== 'chat'; $('settingsView').hidden = v !== 'settings'; $('setupView').hidden = v !== 'setup'; $('devLogsView').hidden = v !== 'logs'; $('appHeader').hidden = v === 'setup' || v === 'boot'; $('drawer').hidden = true; if (v !== 'boot' && bootLogTimer) { clearInterval(bootLogTimer); bootLogTimer = undefined; } };
 async function loadDeveloperLogs() { $('logStatus').textContent = 'Refreshing…'; try { const r = await fetch('/logs'); if (!r.ok) throw new Error('Could not load logs.'); $('developerLogs').textContent = await r.text(); $('logStatus').textContent = 'Updated just now'; } catch (e) { $('logStatus').textContent = e.message; } }
+async function updateBootLog() { try { const r = await fetch('/logs'); if (r.ok) { const log = await r.text(); $('bootDeveloperLog').textContent = log; $('bootDeveloperLog').scrollTop = $('bootDeveloperLog').scrollHeight; } } catch { $('bootDeveloperLog').textContent = 'Waiting for startup log…'; } }
+function startBootLog() { $('bootDeveloperLogWrap').hidden = false; updateBootLog(); if (!bootLogTimer) bootLogTimer = setInterval(updateBootLog, 700); }
 
 // ---------- computer tools ----------
 const INT = { type: 'integer' }, STR = { type: 'string' };
@@ -300,6 +302,7 @@ $('themeBtn').onclick = () => { const T = ['system', 'light', 'dark']; cfg.theme
 $('gear').onclick = () => showView($('settingsView').hidden ? 'settings' : 'chat');
 $('back').onclick = () => { syncHeader(); showView('chat'); };
 $('devLogsButton').onclick = () => { showView('logs'); loadDeveloperLogs(); };
+$('bootCopyLogs').onclick = async () => { try { await navigator.clipboard.writeText($('bootDeveloperLog').textContent); $('bootCopyLogs').textContent = 'Copied'; } catch { $('bootCopyLogs').textContent = 'Copy unavailable'; } };
 $('refreshLogs').onclick = loadDeveloperLogs;
 $('closeLogs').onclick = () => showView('chat');
 $('copyLogs').onclick = async () => { try { await navigator.clipboard.writeText($('developerLogs').textContent); $('logStatus').textContent = 'Logs copied'; } catch { $('logStatus').textContent = 'Could not copy logs'; } };
@@ -330,7 +333,9 @@ $('stop').onclick = () => { stopped = true; };
 (async () => {
   try {
     const build = await (await fetch('/build-info')).json();
+    developerBuild = !!build.developer;
     $('devLogsButton').hidden = !build.developer;
+    if (developerBuild) startBootLog();
     const s = await (await fetch('/store')).json();
     cfg = { ...DEFAULTS, ...s.cfg, providers: s.cfg?.providers || {} };
     chats = s.chats || []; curId = s.curId;
@@ -355,7 +360,14 @@ $('stop').onclick = () => { stopped = true; };
       else await runOllamaSetup();
     } else showView('setup');
   } catch {
-    showView('setup');
-    $('setupStatus').textContent = 'Computer Agent could not finish opening. Close and reopen the app to try again.';
+    if (developerBuild) {
+      $('bootTitle').textContent = 'Could not finish opening';
+      $('bootMessage').textContent = 'Startup details are shown below. Review the log and try again.';
+      $('bootSpinner').hidden = true; $('bootRetry').hidden = false;
+      startBootLog();
+    } else {
+      showView('setup');
+      $('setupStatus').textContent = 'Computer Agent could not finish opening. Close and reopen the app to try again.';
+    }
   }
 })();

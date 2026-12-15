@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Computer Agent</title>
-  <link rel="stylesheet" href="style.css?v=2.4">
+  <link rel="stylesheet" href="style.css?v=2.5">
 </head>
 <body>
   <header id="appHeader" hidden>
@@ -17,7 +17,7 @@
   </header>
 
   <main id="bootView">
-    <section class="setup-shell boot-shell"><div class="setup-brand"><span class="brand-mark">✳</span><span>COMPUTER AGENT</span></div><h1 id="bootTitle">Opening your app</h1><p id="bootMessage" class="setup-lead">Getting things ready…</p><div id="bootSpinner" class="boot-spinner" aria-label="Loading"></div><button id="bootRetry" type="button" hidden onclick="location.reload()">Try again</button></section>
+    <section class="setup-shell boot-shell"><div class="setup-brand"><span class="brand-mark">✳</span><span>COMPUTER AGENT</span></div><h1 id="bootTitle">Opening your app</h1><p id="bootMessage" class="setup-lead">Getting things ready…</p><section id="bootDeveloperLogWrap" class="boot-developer-log-wrap" hidden><div class="boot-log-heading"><strong>Startup log</strong><span>Developer beta</span></div><pre id="bootDeveloperLog" class="boot-developer-log">Waiting for startup messages…</pre><button id="bootCopyLogs" class="sec" type="button">Copy log</button></section><div id="bootSpinner" class="boot-spinner" aria-label="Loading"></div><button id="bootRetry" type="button" hidden onclick="location.reload()">Try again</button></section>
   </main>
 
   <main id="setupView" hidden>
@@ -98,7 +98,7 @@
     <p id="logStatus" class="mut" role="status" aria-live="polite"></p><pre id="developerLogs" class="developer-logs">Loading logs…</pre>
   </main>
   <dialog id="confirmBox"><p id="confirmText"></p><details><summary>See what it wants to do</summary><pre id="confirmDetails"></pre></details><div class="row"><button id="allow">Allow</button><button id="deny" class="sec">Don't allow</button></div></dialog>
-  <script type="module" src="app.js?v=2.4"></script>
+  <script type="module" src="app.js?v=2.5"></script>
   <script>
     setTimeout(() => {
       const boot = document.getElementById('bootView');

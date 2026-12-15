@@ -62,6 +62,11 @@ button.sec { background: none; color: var(--fg); border: 1px solid var(--line); 
 #bootView { align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--glow) 20%, transparent), transparent 54%), var(--bg); }
 .boot-shell { text-align: center; }
 .boot-shell .setup-brand { justify-content: center; }
+.boot-developer-log-wrap { margin: 18px 0 4px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); text-align: left; }
+.boot-log-heading { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; color: var(--mut); font-size: 11px; }
+.boot-log-heading strong { color: var(--fg); }
+.boot-developer-log { max-height: 180px; min-height: 70px; margin: 0 0 8px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 11px/1.45 ui-monospace, monospace; color: var(--mut); }
+.boot-developer-log-wrap button { font-size: 12px; padding: 5px 10px; }
 .boot-spinner { width: 25px; height: 25px; margin: 24px auto 0; border: 3px solid var(--line); border-top-color: var(--acc); border-radius: 50%; animation: bootspin .8s linear infinite; }
 @keyframes bootspin { to { transform: rotate(360deg); } }
 .setup-shell { width: min(100%, 600px); padding: clamp(22px, 5vw, 42px); border: 1px solid var(--line); border-radius: 24px; background: color-mix(in srgb, var(--card) 94%, transparent); box-shadow: 0 24px 90px #321b5426; }
