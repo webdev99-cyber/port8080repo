@@ -44,6 +44,7 @@ def build(platform, launcher, start_file, instructions, developer=False):
             add_tree(archive, SOURCE / "Start Computer Agent.app", root / "Start Computer Agent.app")
         elif launcher == "windows":
             add_file(archive, SOURCE / "install-python.ps1", root / "computer-agent" / "install-python.ps1")
+            add_file(archive, SOURCE / "stop-existing-agent.ps1", root / "computer-agent" / "stop-existing-agent.ps1")
             add_file(archive, SOURCE / "start-windows.vbs", root / "Start Computer Agent.vbs")
         else:
             desktop = """[Desktop Entry]

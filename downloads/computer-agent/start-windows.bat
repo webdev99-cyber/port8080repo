@@ -2,6 +2,8 @@
 cd /d "%~dp0"
 set "LOG=%USERPROFILE%\.computer-agent\launch.log"
 if not exist "%USERPROFILE%\.computer-agent" mkdir "%USERPROFILE%\.computer-agent" >nul 2>&1
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0stop-existing-agent.ps1" >>"%LOG%" 2>&1
+if errorlevel 1 goto port_conflict
 set "PYTHON_EXE="
 if exist "%LOCALAPPDATA%\Programs\ComputerAgent\Python313\python.exe" set "PYTHON_EXE=%LOCALAPPDATA%\Programs\ComputerAgent\Python313\python.exe"
 if not defined PYTHON_EXE (
@@ -40,4 +42,7 @@ powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [S
 exit /b 1
 :server_failed
 powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Computer Agent did not start. Close any other Computer Agent windows and try again. Startup details are in your .computer-agent folder.','Computer Agent')" >nul 2>&1
+exit /b 1
+:port_conflict
+powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Computer Agent could not safely refresh because another program is using its local app port. Close that program and try again.','Computer Agent')" >nul 2>&1
 exit /b 1
