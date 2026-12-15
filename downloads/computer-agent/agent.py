@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """Computer Agent: AI can see and control this computer.
-Run: ./run.command or venv/bin/python agent.py
-Phases: 1=Easy install, 2=AMS, 3=Model selection, 4=Portal site
+Run the platform launcher in this folder, then complete setup in the browser.
 """
 
 import argparse
 import secrets
-import threading
 import time
 import base64
 import io
@@ -14,21 +12,22 @@ import json
 import os
 import subprocess
 import sys
-import threading
-import time
 import webbrowser
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 # Constants
-VERSION = "2.0"
+VERSION = "2.1"
 PORT = int(os.environ.get('PORT', '8765'))
 UI = Path(__file__).parent / 'ui'
 STORE = Path.home() / '.computer-agent' / 'store.json'
 TOKEN = secrets.token_hex(16)
 K = {'k': 1.0}
 KEYS = {'cmd': 'command', 'meta': 'command', 'super': 'win', 'return': 'enter', 'esc': 'escape', 'del': 'delete', 'ctrl': 'ctrl'}
-TYPES = {'index.html': 'text/html', 'app.js': 'text/javascript', 'style.css': 'text/css'}
+TYPES = {'index.html': 'text/html', 'app.js': 'text/javascript', 'providers.js': 'text/javascript', 'style.css': 'text/css'}
 GUI_TOOLS = {'screenshot', 'click', 'type', 'key', 'scroll'}
 
 # AMS Template Library - pre-built patterns for common tasks
@@ -159,7 +158,9 @@ class H(BaseHTTPRequestHandler):
         for k, v in (headers or {}).items(): self.send_header(k, v)
         self.end_headers()
         self.wfile.write(body)
-    def host_ok(self): return self.headers.get('host') in (f'127.0.0.1:{PORT}', f'localhost:{PORT}')
+    def host_ok(self):
+        port = self.server.server_port
+        return self.headers.get('host') in (f'127.0.0.1:{port}', f'localhost:{port}')
     def authed(self): return self.host_ok() and f't={TOKEN}' in (self.headers.get('cookie') or '')
     def do_GET(self):
         if not self.host_ok(): return self.send(403, {})
@@ -167,7 +168,7 @@ class H(BaseHTTPRequestHandler):
         if path == '/store':
             if not self.authed(): return self.send(403, {})
             sp = Path.home() / '.computer-agent' / 'store.json'
-            self.send(200, sp.read_bytes() if sp.exists() else b'{}')
+            return self.send(200, sp.read_bytes() if sp.exists() else b'{}')
         name = 'index.html' if path == '/' else path.lstrip('/')
         if name not in TYPES: return self.send(404, {})
         cookie = {'set-cookie': f't={TOKEN}; HttpOnly; SameSite=Strict; Path=/'} if name == 'index.html' else {}
@@ -177,15 +178,41 @@ class H(BaseHTTPRequestHandler):
             return self.send(403, {'error': 'forbidden'})
         d = json.loads(self.rfile.read(int(self.headers.get('content-length', 0))) or b'{}')
         if self.path == '/store':
-            (Path.home() / '.computer-agent' / 'store.json').parent.mkdir(exist_ok=True)
+            (Path.home() / '.computer-agent' / 'store.json').parent.mkdir(parents=True, exist_ok=True)
             (Path.home() / '.computer-agent' / 'store.json').write_text(json.dumps(d))
             os.chmod(Path.home() / '.computer-agent' / 'store.json', 0o600)
-            self.send(200, {})
+            return self.send(200, {})
+        if self.path == '/proxy':
+            try:
+                url = str(d['url'])
+                parsed = urlparse(url)
+                method = str(d.get('method', 'POST')).upper()
+                if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password:
+                    return self.send(400, {'error': 'Use a valid HTTP or HTTPS provider URL.'})
+                if method not in ('GET', 'POST'):
+                    return self.send(405, {'error': 'Unsupported provider request.'})
+                allowed = {'content-type', 'authorization', 'x-api-key', 'anthropic-version', 'anthropic-dangerous-direct-browser-access', 'x-goog-api-key'}
+                headers = {k: str(v) for k, v in (d.get('headers') or {}).items() if k.lower() in allowed}
+                body = d.get('body')
+                req = Request(url, data=body.encode() if method == 'POST' and body else None, headers=headers, method=method)
+                try:
+                    with urlopen(req, timeout=120) as response:
+                        data = response.read(8 * 1024 * 1024 + 1)
+                        if len(data) > 8 * 1024 * 1024:
+                            return self.send(502, {'error': 'Provider response exceeded the 8 MB limit.'})
+                        return self.send(response.status, data, response.headers.get('content-type', 'application/json'))
+                except HTTPError as response:
+                    data = response.read(8 * 1024 * 1024 + 1)
+                    return self.send(response.code, data[:8 * 1024 * 1024], response.headers.get('content-type', 'application/json'))
+            except (KeyError, TypeError, ValueError) as e:
+                return self.send(400, {'error': f'Invalid provider request: {e}'})
+            except (URLError, TimeoutError, OSError) as e:
+                return self.send(502, {'error': f'Could not reach the model provider: {e}'})
         if self.path == '/act':
             try: r = act(d['name'], d.get('input') or {})
             except Exception as e: r = {'text': f'Error: {e}'}
-            self.send(200, r)
-        self.send(404, {})
+            return self.send(200, r)
+        return self.send(404, {})
 
 # GUI tools
 def gui():
@@ -262,7 +289,7 @@ def main():
     args = parser.parse_args()
     if args.minutes < 1: sys.exit("--minutes must be at least 1")
 
-    print("[setup] Configure your provider and model in the app Settings after it opens.")
+    print("[setup] Choose Ollama or an API provider in the browser setup window.")
 
     run_agent(args.port, args.minutes, auto_ui=not args.no_ui)
 

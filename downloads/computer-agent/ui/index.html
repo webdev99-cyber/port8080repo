@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <title>Computer Agent</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2.2">
 </head>
 <body>
-  <header>
+  <header id="appHeader">
     <button id="hist" title="Conversations" aria-label="Conversations">☰</button>
     <strong id="title">Computer Agent</strong>
     <span class="grow"></span>
@@ -14,6 +14,42 @@
     <button id="themeBtn" aria-label="Change theme">◐</button>
     <button id="gear" title="Settings" aria-label="Settings">⚙</button>
   </header>
+
+  <main id="setupView" hidden>
+    <section class="setup-shell" aria-labelledby="setupTitle">
+      <div class="setup-brand"><span class="brand-mark">✳</span><span>COMPUTER AGENT</span><span class="setup-step">FIRST RUN SETUP</span></div>
+      <h1 id="setupTitle">Choose how your AI connects</h1>
+      <p class="setup-lead">Set up a model before starting your first chat. You can change this any time in Settings.</p>
+
+      <div class="setup-options" role="group" aria-label="Model connection type">
+        <button class="setup-option" type="button" data-mode="ollama" aria-pressed="false">
+          <span class="option-icon">◉</span><span class="option-copy"><strong>Ollama on this computer</strong><small>Run a model locally. No API key; Ollama must be installed and running.</small></span><span class="option-check">✓</span>
+        </button>
+        <button class="setup-option" type="button" data-mode="api" aria-pressed="false">
+          <span class="option-icon">⌘</span><span class="option-copy"><strong>Use an API key</strong><small>Connect Anthropic, OpenAI, Gemini, or an OpenAI-compatible service.</small></span><span class="option-check">✓</span>
+        </button>
+      </div>
+
+      <section id="setupConfig" class="setup-config" hidden>
+        <div id="apiProviderFields" hidden>
+          <label>Provider<select id="setupProvider"></select></label>
+          <label id="setupKeyWrap"><span id="setupKeyLabel">API key</span><input id="setupKey" type="password" autocomplete="off" placeholder="Paste your API key"></label>
+          <label id="setupBaseWrap" hidden>OpenAI-compatible API URL<input id="setupBase" type="url" autocomplete="url" placeholder="https://openrouter.ai/api/v1"></label>
+          <p id="setupKeyHelp" class="field-help"></p>
+          <a id="setupKeyLink" class="setup-external" hidden target="_blank" rel="noopener">Get an API key ↗</a>
+        </div>
+        <div id="ollamaFields" hidden>
+          <label>Ollama address<input id="ollamaBase" type="url" value="http://127.0.0.1:11434/v1" autocomplete="url"></label>
+          <p class="field-help">Install Ollama and download a model first. For example, run <code>ollama pull qwen2.5:7b</code> in Terminal or PowerShell.</p>
+          <a class="setup-external" href="https://ollama.com/download" target="_blank" rel="noopener">Get Ollama ↗</a>
+        </div>
+        <div class="connect-row"><button id="setupConnect" type="button">Check connection</button><span id="setupStatus" role="status" aria-live="polite"></span></div>
+        <label id="setupModelWrap" hidden>Model<select id="setupModel"><option value="">Choose a model</option></select></label>
+      </section>
+      <div class="setup-footer"><span id="setupHint">Choose a connection type to continue.</span><button id="finishSetup" type="button" disabled>Finish setup <span aria-hidden="true">→</span></button></div>
+      <p class="setup-privacy">Your API keys are stored locally in your user account. Computer Agent runs on this computer.</p>
+    </section>
+  </main>
 
   <main id="chatView">
     <div class="picker">
@@ -36,7 +72,7 @@
 
   <main id="settingsView" hidden>
     <h2>Connections</h2>
-    <p class="mut">Each provider uses an API key. Press Connect to check the key and load its models.</p>
+    <p class="mut">Connect to a hosted provider with an API key, or use a local Ollama or OpenAI-compatible endpoint. Press Connect to load available models.</p>
     <div id="providers"></div>
     <h2>Chat</h2>
     <section>
@@ -49,6 +85,6 @@
     <button id="back">Back to chat</button>
   </main>
   <dialog id="confirmBox"><p id="confirmText"></p><div class="row"><button id="allow">Allow</button><button id="deny" class="sec">Deny</button></div></dialog>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=2.2"></script>
 </body>
 </html>

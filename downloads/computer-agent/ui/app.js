@@ -1,4 +1,4 @@
-import { PROVIDERS, listModels, chat } from './providers.js';
+import { PROVIDERS, listModels, chat } from './providers.js?v=2.2';
 
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -6,12 +6,13 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const md = (s) => esc(s).replace(/```(?:\w+)?\n([\s\S]*?)\n?```/g, '<pre>$1</pre>').replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
 
 const DEFAULTS = { provider: 'anthropic', theme: 'system', system: '', temp: '', max: 4096, ask: 'risky', tools: true, providers: {} };
+const ENDPOINT_PROVIDERS = new Set(['custom', 'ollama']);
 let cfg, chats = [], curId, busy = false, stopped = false, error = '';
 
 const save = () => fetch('/store', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cfg, chats, curId }) });
 const cur = () => chats.find((c) => c.id === curId);
 const prov = (id = cfg.provider) => (cfg.providers[id] ||= { key: '', base: '', model: PROVIDERS[id].model, models: [] });
-const showView = (v) => { $('chatView').hidden = v !== 'chat'; $('settingsView').hidden = v !== 'settings'; $('drawer').hidden = true; };
+const showView = (v) => { $('chatView').hidden = v !== 'chat'; $('settingsView').hidden = v !== 'settings'; $('setupView').hidden = v !== 'setup'; $('appHeader').hidden = v === 'setup'; $('drawer').hidden = true; };
 
 // ---------- computer tools ----------
 const INT = { type: 'integer' }, STR = { type: 'string' };
@@ -52,7 +53,7 @@ const plain = (msgs) => msgs.map((m) => (typeof m.content === 'string' ? m : { r
 
 async function send(text) {
   const c = cur(), p = prov();
-  if (cfg.provider === 'custom' ? !p.base : !p.key) { error = ''; showView('settings'); return; }
+  if (ENDPOINT_PROVIDERS.has(cfg.provider) ? !p.base : !p.key) { error = ''; showView('settings'); return; }
   if (!p.model) { error = 'Choose a model first.'; return render(); }
   error = ''; stopped = false; busy = true; setBusy();
   c.messages.push({ role: 'user', content: text });
@@ -86,7 +87,7 @@ function render() {
   const c = cur();
   $('log').innerHTML = '';
   $('title').textContent = c.title;
-  if (!c.messages.length) add('hint', 'Pick a provider and model above, then describe a task. With Computer access on, the AI can see your screen and use the mouse, keyboard, files and shell, so use a vision-capable model. Emergency stop: slam the mouse into the top-left corner of the screen.');
+  if (!c.messages.length) add('hint', 'Describe what you want done. With Computer access on, the AI can see your screen and use the mouse, keyboard, files and shell. Use a vision-capable model for screen tasks.');
   for (const m of c.messages) {
     if (typeof m.content === 'string') add('user', m.content);
     else if (m.role === 'assistant') for (const b of m.content) b.type === 'text' ? add('ai', b.text) : add('act', b.name === 'screenshot' ? 'Looking at the screen' : `${b.name} ${JSON.stringify(b.input)}`);
@@ -115,8 +116,8 @@ function syncHeader() {
 function buildSettings() {
   $('providers').innerHTML = Object.entries(PROVIDERS).map(([id, P]) => `
     <section data-id="${id}"><h3>${P.name}</h3>
-      <label>API key<input type="password" data-f="key" autocomplete="off" placeholder="${id === 'custom' ? 'Optional for local models' : 'Paste your key'}"></label>
-      ${id === 'custom' ? '<label>Base URL<input data-f="base" placeholder="https://openrouter.ai/api/v1 or http://localhost:11434/v1"></label>' : ''}
+      <label>${id === 'ollama' ? 'Access token (optional)' : 'API key'}<input type="password" data-f="key" autocomplete="off" placeholder="${id === 'custom' || id === 'ollama' ? 'Optional for local models' : 'Paste your key'}"></label>
+      ${ENDPOINT_PROVIDERS.has(id) ? `<label>${id === 'ollama' ? 'Ollama URL' : 'Base URL'}<input data-f="base" placeholder="${id === 'ollama' ? 'http://127.0.0.1:11434/v1' : 'https://openrouter.ai/api/v1'}"></label>` : ''}
       <div class="row"><button type="button" data-act="test">Connect</button>${P.keyUrl ? `<a href="${P.keyUrl}" target="_blank" rel="noopener">Get a key</a>` : ''}<span class="status"></span></div>
     </section>`).join('');
   for (const s of document.querySelectorAll('#providers section')) {
@@ -127,6 +128,94 @@ function buildSettings() {
   $('provider').innerHTML = Object.entries(PROVIDERS).map(([id, P]) => `<option value="${id}">${P.name.split(' (')[0]}</option>`).join('');
   document.querySelectorAll('[data-c]').forEach((i) => (i.type === 'checkbox' ? (i.checked = cfg[i.dataset.c]) : (i.value = cfg[i.dataset.c])));
 }
+
+// ---------- first-run setup ----------
+let setupMode = '', setupConnected = false, setupModels = [];
+const setupStatus = (message, state = '') => { $('setupStatus').textContent = message; $('setupStatus').className = state; };
+function syncSetupProvider() {
+  const id = $('setupProvider').value;
+  cfg.provider = id;
+  const p = prov(id);
+  $('setupKey').value = p.key || '';
+  $('setupBase').value = p.base || '';
+  $('setupKeyWrap').hidden = false;
+  $('setupKeyLabel').textContent = id === 'custom' ? 'API key (optional for local services)' : 'API key';
+  $('setupKey').placeholder = id === 'custom' ? 'Paste key, or leave blank for local models' : 'Paste your API key';
+  $('setupBaseWrap').hidden = id !== 'custom';
+  $('setupKeyHelp').textContent = id === 'custom' ? 'Use an OpenAI-compatible service such as OpenRouter. Add its key here; local services such as Ollama usually do not need one.' : 'Your key is saved on this computer and sent to the selected provider through the local agent.';
+  const keyUrl = PROVIDERS[id].keyUrl;
+  $('setupKeyLink').hidden = !keyUrl;
+  if (keyUrl) $('setupKeyLink').href = keyUrl;
+  setupConnected = false; $('setupModelWrap').hidden = true; $('finishSetup').disabled = true;
+  setupStatus(''); save();
+}
+function setupChoose(mode) {
+  setupMode = mode; setupConnected = false;
+  document.querySelectorAll('.setup-option').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+  $('setupConfig').hidden = false;
+  $('apiProviderFields').hidden = mode !== 'api';
+  $('ollamaFields').hidden = mode !== 'ollama';
+  $('setupModelWrap').hidden = true; $('finishSetup').disabled = true;
+  setupStatus('');
+  if (mode === 'ollama') {
+    cfg.provider = 'ollama';
+    const p = prov('ollama'); p.base = $('ollamaBase').value.trim() || 'http://127.0.0.1:11434/v1';
+    $('setupHint').textContent = 'Connect to Ollama and choose one of its installed models.';
+  } else {
+    if (!$('setupProvider').options.length) $('setupProvider').innerHTML = Object.entries(PROVIDERS).filter(([id]) => id !== 'ollama').map(([id, P]) => `<option value="${id}">${id === 'custom' ? 'OpenAI-compatible (OpenRouter, etc.)' : P.name}</option>`).join('');
+    const savedId = cfg.provider in PROVIDERS && cfg.provider !== 'ollama' ? cfg.provider : 'anthropic';
+    $('setupProvider').value = savedId;
+    syncSetupProvider();
+    $('setupHint').textContent = 'Connect your provider and choose a model to continue.';
+  }
+}
+function setupSaveFields() {
+  if (setupMode === 'ollama') {
+    cfg.provider = 'ollama'; prov('ollama').base = $('ollamaBase').value.trim();
+  } else if (setupMode === 'api') {
+    const id = $('setupProvider').value, p = prov(id); cfg.provider = id;
+    p.key = $('setupKey').value.trim();
+    if (id === 'custom') p.base = $('setupBase').value.trim();
+  }
+  setupConnected = false; $('finishSetup').disabled = true; $('setupModelWrap').hidden = true;
+  setupStatus(''); save();
+}
+async function connectSetup() {
+  setupSaveFields();
+  const id = cfg.provider, p = prov(id);
+  if (setupMode === 'api' && !ENDPOINT_PROVIDERS.has(id) && !p.key) return setupStatus('Enter your API key first.', 'bad');
+  if (ENDPOINT_PROVIDERS.has(id) && !p.base) return setupStatus('Enter the service URL first.', 'bad');
+  $('setupConnect').disabled = true; $('setupConnect').textContent = 'Connecting…'; setupStatus('Checking connection and loading available models…');
+  try {
+    setupModels = await listModels(id, p);
+    p.models = setupModels;
+    if (!setupModels.length) throw new Error('Connected, but no models were found. Download a model in Ollama or check your provider account.');
+    const preferred = p.model && setupModels.includes(p.model) ? p.model : setupModels[0];
+    $('setupModel').innerHTML = '<option value="">Choose a model</option>' + setupModels.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+    $('setupModel').value = preferred; p.model = preferred;
+    $('setupModelWrap').hidden = false; setupConnected = true; $('finishSetup').disabled = false;
+    setupStatus(`Connected · ${setupModels.length} model${setupModels.length === 1 ? '' : 's'} available`, 'ok');
+    $('setupHint').textContent = `Ready to use ${preferred}. You can change models later in Settings.`;
+    save();
+  } catch (e) {
+    setupConnected = false; $('finishSetup').disabled = true;
+    setupStatus(setupMode === 'ollama' ? `${e.message} Make sure Ollama is running and a model is installed.` : e.message, 'bad');
+  } finally { $('setupConnect').disabled = false; $('setupConnect').textContent = 'Check connection'; }
+}
+document.querySelectorAll('.setup-option').forEach((b) => b.addEventListener('click', () => setupChoose(b.dataset.mode)));
+$('setupProvider').addEventListener('change', syncSetupProvider);
+['setupKey', 'setupBase', 'ollamaBase'].forEach((id) => $(id).addEventListener('input', setupSaveFields));
+$('setupConnect').addEventListener('click', connectSetup);
+$('setupModel').addEventListener('change', () => {
+  const model = $('setupModel').value;
+  prov(cfg.provider).model = model; setupConnected = !!model && setupModels.includes(model);
+  $('finishSetup').disabled = !setupConnected; $('setupHint').textContent = setupConnected ? `Ready to use ${model}. You can change models later in Settings.` : 'Choose a model to finish setup.'; save();
+});
+$('finishSetup').addEventListener('click', () => {
+  if (!setupConnected || !prov().model) return;
+  cfg.setupComplete = true; save(); syncHeader();
+  if (!cur()) newChat(); else { showView('chat'); render(); }
+});
 
 $('providers').addEventListener('change', (e) => { prov(e.target.closest('section').dataset.id)[e.target.dataset.f] = e.target.value.trim(); save(); });
 $('providers').addEventListener('click', async (e) => {
@@ -181,6 +270,12 @@ $('stop').onclick = () => { stopped = true; };
   cfg = { ...DEFAULTS, ...s.cfg, providers: s.cfg?.providers || {} };
   chats = s.chats || []; curId = s.curId;
   buildSettings(); applyTheme(); syncHeader();
-  if (!cur()) newChat(); else render();
-  if (!prov().key && cfg.provider !== 'custom') showView('settings');
+  const current = prov();
+  const configured = ENDPOINT_PROVIDERS.has(cfg.provider) ? !!current.base && !!current.model : !!current.key;
+  if (!cfg.setupComplete && !configured) {
+    showView('setup');
+  } else {
+    cfg.setupComplete = true;
+    if (!cur()) newChat(); else render();
+  }
 })();

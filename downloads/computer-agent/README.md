@@ -6,7 +6,7 @@ This is the AI Computer Agent: a local application that lets a configured AI mod
 
 - Python 3.10 or newer and internet access for the first dependency install.
 - macOS or Windows desktop, or Linux with an X11 session. Wayland, iOS, Android and ChromeOS are not supported as hosts.
-- A model provider configured in the app. Hosted providers require your own API key. Ollama is optional and is not bundled.
+- On first launch, choose Ollama or an API provider in the in-app setup screen. Ollama itself is optional and is not bundled.
 
 ## Start
 
@@ -16,7 +16,9 @@ Extract the ZIP first. Keep the files in the `computer-agent` folder together.
 - **Windows:** Double-click `start-windows.bat`. It uses the Python Launcher (`py -3`); install Python 3 from python.org if that command is missing.
 - **Linux X11:** Install your distribution's Python venv/Tk and clipboard dependencies (for Debian/Ubuntu: `sudo apt install python3-venv python3-tk xclip`), then run `./start-linux.sh` in a terminal.
 
-Each launcher creates a private `.venv`, installs `requirements.txt`, and starts `agent.py`. The UI opens at `http://127.0.0.1:8765`. Settings and chats are stored in `~/.computer-agent/store.json`; this includes provider API keys.
+Each launcher creates a private `.venv`, installs `requirements.txt`, and starts `agent.py`. The UI opens at `http://127.0.0.1:8765` and presents setup before chat. Choose Ollama if it is installed and running, then select one of its downloaded models. Or choose an API provider and enter your key. For Ollama, install it from [ollama.com/download](https://ollama.com/download) and download a model such as `qwen2.5:7b` with `ollama pull qwen2.5:7b`.
+
+Settings, chats, and provider credentials are stored in `~/.computer-agent/store.json` with owner-only file permissions where supported. Provider requests pass through the local Computer Agent server so local Ollama endpoints and hosted APIs can use the same setup flow.
 
 ## Safety
 

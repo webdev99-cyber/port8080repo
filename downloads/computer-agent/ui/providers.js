@@ -5,6 +5,7 @@ export const PROVIDERS = {
   openai: { name: 'ChatGPT (OpenAI)', base: 'https://api.openai.com/v1', model: 'gpt-5', keyUrl: 'https://platform.openai.com/api-keys' },
   google: { name: 'Gemini (Google)', base: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-2.5-pro', keyUrl: 'https://aistudio.google.com/apikey' },
   custom: { name: 'Custom (OpenAI-compatible)', base: '', model: '', keyUrl: '' },
+  ollama: { name: 'Ollama (local)', base: 'http://127.0.0.1:11434/v1', model: '', keyUrl: '' },
 };
 
 const headers = (id, key) =>
