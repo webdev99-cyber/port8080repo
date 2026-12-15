@@ -133,12 +133,20 @@ def _install_ollama():
         powershell = shutil.which('powershell.exe') or shutil.which('powershell') or 'powershell.exe'
         _set_ollama_state(phase='installing', message='Installing Ollama…', progress=100)
         flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
-        proc = subprocess.Popen([powershell, '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(script)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=flags)
+        installer_log = Path.home() / '.computer-agent' / 'launch.log'
+        installer_log.parent.mkdir(parents=True, exist_ok=True)
+        with installer_log.open('w', encoding='utf-8', errors='replace') as output:
+            proc = subprocess.Popen([powershell, '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(script)], stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.STDOUT, creationflags=flags)
         deadline = time.time() + 240
         while proc.poll() is None and time.time() < deadline:
             if _ollama_running(): return
             time.sleep(1)
-        if proc.poll() not in (0, None): raise RuntimeError('Ollama could not be installed.')
+        if proc.poll() not in (0, None):
+            details = installer_log.read_text(encoding='utf-8', errors='replace')[-3000:]
+            raise RuntimeError(f'Ollama installer exited with code {proc.returncode}. Details: {details or "See .computer-agent/launch.log"}')
+        if proc.poll() is None:
+            proc.terminate()
+            raise RuntimeError('Ollama installation timed out after 4 minutes. See .computer-agent/launch.log.')
         return
     script = work / 'ollama-install.sh'
     _set_ollama_state(phase='installing', message='Downloading Ollama…', progress=0)
