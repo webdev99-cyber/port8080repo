@@ -26,7 +26,7 @@ def add_text(archive, name, contents, mode=0o644):
 
 def build(platform, launcher, start_file, instructions):
     filename = DOWNLOADS / f"computer-agent-{platform}.zip"
-    root = Path("Computer Agent")
+    root = Path()
     with ZipFile(filename, "w", ZIP_DEFLATED) as archive:
         add_text(archive, (root / "README.txt").as_posix(), instructions)
         for name in COMMON:
@@ -41,7 +41,7 @@ def build(platform, launcher, start_file, instructions):
             add_tree(archive, SOURCE / "Start Computer Agent.app", root / "Start Computer Agent.app")
         elif launcher == "windows":
             add_file(archive, SOURCE / "install-python.ps1", root / "computer-agent" / "install-python.ps1")
-            add_text(archive, (root / "Start Computer Agent.vbs").as_posix(), "Set shell = CreateObject(\"WScript.Shell\")\nSet files = CreateObject(\"Scripting.FileSystemObject\")\nfolder = files.GetParentFolderName(WScript.ScriptFullName)\nshell.CurrentDirectory = folder\nshell.Run Chr(34) & folder & \"\\computer-agent\\start-windows.bat\" & Chr(34), 0, False\n")
+            add_file(archive, SOURCE / "start-windows.vbs", root / "Start Computer Agent.vbs")
         else:
             desktop = """[Desktop Entry]
 Type=Application
