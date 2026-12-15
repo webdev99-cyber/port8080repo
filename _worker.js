@@ -36,12 +36,20 @@ const TYPES = {
 };
 
 function getFileSet(pathname) {
+  // Normalize: Cloudflare Pages "Pretty URLs" strips .html
+  if (pathname.endsWith(".html")) {
+    pathname = pathname.slice(0, -5);
+  }
+  // Also handle root
+  if (pathname === "" || pathname === "/") {
+    return PORTAL_FILES;
+  }
+  // Check portal files (without .html since we just normalized)
   if (
-    pathname === "/" ||
-    pathname === "/index.html" ||
-    pathname === "/computer-agent.html" ||
-    pathname === "/port8080.html" ||
-    pathname === "/ollama.html"
+    pathname === "index" ||
+    pathname === "computer-agent" ||
+    pathname === "port8080" ||
+    pathname === "ollama"
   ) {
     return PORTAL_FILES;
   }
