@@ -5,144 +5,118 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>port8080 — Software Tools Portal</title>
   <meta name="theme-color" content="#101310">
-  <meta name="description" content="Portal for software tools and AI computer control">
-  <meta property="og:title" content="port8080 — Software Tools Portal">
-  <meta property="og:description" content="Your portal to useful software tools and AI computer control">
-  <meta property="og:url" content="https://port8080.dpdns.org/">
+  <meta name="description" content="Professional software tools portal">
   <link rel="canonical" href="https://port8080.dpdns.org/">
+  <meta property="og:title" content="port8080 — Software Tools Portal">
+  <meta property="og:description" content="Professional software tools portal">
+  <meta property="og:url" content="https://port8080.dpdns.org/">
+  <title>port8080 — Software Tools Portal</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header wrap">
-    <a class="brand" href="#top" aria-label="port8080 home">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>port<span class="brand-number">8080</span></span>
-    </a>
-    <nav aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#tools">Tools</a>
-      <a href="#downloads">Downloads</a>
-      <a href="#about">About</a>
-    </nav>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="logo" href="index.html" aria-label="port8080 home">
+        <span class="logo-icon"></span>
+        <span class="logo-text">port<span class="logo-number">8080</span></span>
+      </a>
+      <nav class="main-nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="computer-agent.html">Computer Agent</a>
+        <a class="nav-link" href="port8080.html">Remote Desktop</a>
+        <a class="nav-link" href="ollama.html">Ollama Models</a>
+        <a class="nav-link" href="downloads.html">Downloads</a>
+      </nav>
+    </div>
   </header>
 
-  <main id="top">
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <p class="eyebrow">SOFTWARE TOOLS PORTAL</p>
-        <h1>Your desktop,<em> wherever you are.</em></h1>
-        <p class="hero-lede">Explore tools for remote desktop, AI control, and automation. Start the host, open its private link, and pick up right where you left off.</p>
+  <main class="page-content">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-badges">
+          <span class="badge badge-free">Free</span>
+          <span class="badge badge-open">Open Source</span>
+        </div>
+        <h1>Software Tools Portal</h1>
+        <p>Professional tools for remote desktop control and AI computer interaction. Choose a tool below and begin.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#downloads">Explore Tools</a>
-          <a class="button button-quiet" href="#how">How It Works</a>
+          <a class="btn btn-primary" href="computer-agent.html">Computer Agent</a>
+          <a class="btn btn-secondary" href="port8080.html">Remote Desktop</a>
+          <a class="btn btn-secondary" href="ollama.html">Ollama Models</a>
         </div>
-        <p class="hero-note">A collection of static websites served from Cloudflare Workers.</p>
       </div>
-      <div class="screen-card">
-        <div class="screen-top"><div class="window-dots"><b></b><b></b><b></b></div><span>PORT8080 / PORTAL</span><span class="live"><i></i> LIVE</span></div>
-        <div class="screen-art">
-          <div class="art-grid"></div>
-          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-          <div class="art-core"><span>8080</span><small>YOUR PORTAL</small></div>
-          <div class="art-cursor"><span></span><b>you</b></div>
-          <div class="art-label label-a">REMOTE DESKTOP</div>
-          <div class="art-label label-b">AI CONTROL</div>
+    </section>
+
+    <section class="tools-grid">
+      <article class="tool-card">
+        <div class="tool-header">
+          <span class="tool-icon"></span>
+          <h3>Computer Agent</h3>
         </div>
-        <div class="screen-bottom"><span><i class="signal-bars"><b></b><b></b><b></b><b></b></i> Connected directly when available</span><span>CHROME CLIENT</span></div>
-      </div>
-    </section>
+        <div class="tool-body">
+          <p>Let an AI see and control your computer through a browser interface. Screenshot, click, type, key commands, and shell access. Includes Automated Movement String (AMS) for repetitive tasks.</p>
+          <ul class="features">
+            <li>AI-powered computer control</li>
+            <li>AMS: Automated Movement String</li>
+            <li>Easy Ollama setup or Detailed API config</li>
+            <li>Token-authenticated sessions</li>
+          </ul>
+          <a class="tool-link" href="computer-agent.html">View Details ▶</a>
+        </div>
+      </article>
 
-    <section class="ticker">
-      <div class="wrap ticker-inner"><span>BUILT FOR YOUR DEVICES</span><b>macOS</b><i></i><b>Windows</b><i></i><b>Chrome</b><span class="ticker-right">ONE PORTAL · MANY TOOLS</span></div>
-    </section>
+      <article class="tool-card">
+        <div class="tool-header">
+          <span class="tool-icon"></span>
+          <h3>port8080 Remote Desktop</h3>
+        </div>
+        <div class="tool-body">
+          <p>Remote desktop tool for controlling your Mac or Windows computer from Chrome. WebRTC streaming with low latency. Start the host, open its private link, and control from any device.</p>
+          <ul class="features">
+            <li>WebRTC streaming</li>
+            <li>macOS &amp; Windows support</li>
+            <li>No installation needed</li>
+            <li>Private links</li>
+          </ul>
+          <a class="tool-link" href="port8080.html">View Details ▶</a>
+        </div>
+      </article>
 
-    <section class="section wrap" id="home">
-      <div class="section-head"><p class="eyebrow">WELCOME TO THE PORTAL</p><h2>Your collection of useful tools</h2><p>Static websites served from Cloudflare Workers — no build step, no GitHub Pages needed.</p></div>
-      <div class="steps">
-        <article class="step"><span class="step-num">01</span><div class="step-icon icon-power">⏻</div><h3>Choose a Tool</h3><p>Browse the catalog of available software tools below.</p></article>
-        <article class="step"><span class="step-num">02</span><div class="step-icon icon-link">↗</div><h3>Open Its Link</h3><p>Click the tool's link to open its Cloudflare-served website.</p></article>
-        <article class="step"><span class="step-num">03</span><div class="step-icon screen">⌘</div><h3>Start Using</h3><p>No installation needed — the tool runs entirely in your browser.</p></article>
-      </div>
-    </section>
-
-    <section class="section wrap" id="tools">
-      <div class="section-head"><p class="eyebrow">AVAILABLE TOOLS</p><h2>Software Tools Catalog</h2></div>
-      <div class="tool-catalog">
-        <article class="tool-card">
-          <div class="tool-header">
-            <span class="tool-icon">🤖</span>
-            <h3>Computer Agent</h3>
-            <span class="tool-badge">AI Control</span>
-          </div>
-          <div class="tool-desc">
-            <p>Let an AI see and control your computer through a browser interface. Screenshot, click, type, key commands, shell access.</span>
-            <ul>
-              <li>AMS: Automated Movement String for repetitive tasks</li>
-              <li>Easy: Ollama + phi-3:mini setup</li>
-              <li>Detailed: API key configuration</li>
-            </ul>
-          </div>
-          <a class="tool-link" href="https://port8080.dpdns.org/" target="_blank">Open ▶</a>
-        </article>
-
-        <article class="tool-card">
-          <div class="tool-header">
-            <span class="tool-icon">🌐</span>
-            <h3>port8080 Remote Desktop</h3>
-            <span class="tool-badge">Remote Desktop</span>
-          </div>
-          <div class="tool-desc">
-            <p>Remote desktop tool for controlling your Mac or Windows computer from Chrome.</span>
-            <ul>
-              <li>macOS host: Free source build</li>
-              <li>Windows host: Release packages coming soon</li>
-              <li>WebRTC streaming: Low-latency video</li>
-            </ul>
-          </div>
-          <a class="tool-link" href="https://port8080.dpdns.org/" target="_blank">Open ▶</a>
-        </article>
-
-        <article class="tool-card">
-          <div class="tool-header">
-            <span class="tool-icon">🦙</span>
-            <h3>Ollama AI Models</h3>
-            <span class="tool-badge">Local AI</span>
-          </div>
-          <div class="tool-desc">
-            <p>Run large language models locally. Easy setup for Computer-Agent.</li>
-            <ul>
-              <li>phi-3:mini: 3.8B params, instant setup</li>
-            </ul>
-          </div>
-          <a class="tool-link" href="https://ollama.ai" target="_blank">Learn ▶</a>
-        </article>
-
-        <article class="tool-card">
-          <div class="tool-header">
-            <span class="tool-icon">📥</span>
-            <h3>Downloads & Setup</h3>
-            <span class="tool-badge">Instructions</span>
-          </div>
-          <div class="tool-desc">
-            <p>Setup guides for all featured tools.</p>
-          </div>
-          <a class="tool-link" href="https://port8080.dpdns.org/downloads">Open ▶</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section wrap" id="how">
-      <div class="section-head"><p class="eyebrow">THREE SIMPLE STEPS</p><h2>Pick up from anywhere.</h2><p>Tools run on the computer you want to reach. You connect from a normal Chrome browser.</p></div>
-      <div class="steps">
-        <article class="step"><span class="step-num">01</span><div class="step-icon icon-power">⏻</div><h3>Start the host</h3><p>Open the tool on the computer you want to reach.</p></article>
-        <article class="step"><span class="step-num">02</span><div class="step-icon icon-link">↗</div><h3>Open your link</h3><p>Copy the temporary link and open it in Chrome.</p></article>
-        <article class="step"><span class="step-num">03</span><div class="step-icon screen">⌘</div><h3>Take the controls</h3><p>See the live desktop and use your mouse and keyboard.</p></article>
-      </div>
+      <article class="tool-card">
+        <div class="tool-header">
+          <span class="tool-icon"></span>
+          <h3>Ollama Models</h3>
+        </div>
+        <div class="tool-body">
+          <p>Run large language models locally on your machine. Easy setup for Computer-Agent Phase 3. Lightweight models like phi-3:mini for instant use, or larger models for more capability.</p>
+          <ul class="features">
+            <li>Local LLM execution</li>
+            <li>phi-3:mini (3.8B params)</li>
+            <li>phi-3:medium &amp; large</li>
+            <li>Private &amp; secure</li>
+          </ul>
+          <a class="tool-link" href="ollama.html">View Details ▶</a>
+        </div>
+      </article>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>port<span class="brand-number">8080</span></span></a><span>Software Tools Portal, on your terms.</span><a href="#top">Back to top ↑</a></div></footer>
+  <footer class="site-footer">
+    <div class="footer-content">
+      <a class="logo logo-white" href="index.html" aria-label="port8080 home">
+        <span class="logo-icon"></span>
+        <span class="logo-text">port<span class="logo-number">8080</span></span>
+      </a>
+      <p>Professional software tools portal. Token-authenticated sessions.</p>
+      <div class="footer-links">
+        <a href="computer-agent.html">Computer Agent</a>
+        <a href="port8080.html">Remote Desktop</a>
+        <a href="ollama.html">Ollama Models</a>
+        <a href="downloads.html">Downloads</a>
+      </div>
+    </div>
+  </footer>
   <script src="app.js" defer></script>
 </body>
 </html>

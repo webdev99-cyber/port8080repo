@@ -1,9 +1,30 @@
 const REPOSITORY = "webdev99-cyber/port8080repo";
 const BRANCH = "main";
 
+// File sets for different tool portals
 const FILE_SETS = {
-  portal: new Set(["index.html", "styles.css", "app.js", "site-config.json", "favicon.svg", "downloads.html"]),
-  port8080: new Set(["index.html", "styles.css", "app.js", "site-config.json", "favicon.svg", "MAC-BUILD.md"]),
+  // Main portal set with all tool pages
+  portal: new Set([
+    "index.html",
+    "styles.css",
+    "app.js",
+    "site-config.json",
+    "favicon.svg",
+    "computer-agent.html",
+    "port8080.html",
+    "ollama.html",
+    "downloads.html"
+  ]),
+  // Original port8080 set
+  port8080: new Set([
+    "index.html",
+    "styles.css",
+    "app.js",
+    "site-config.json",
+    "favicon.svg",
+    "MAC-BUILD.md"
+  ]),
+  // Minimal set
   minimal: new Set(["index.html", "styles.css"]),
 };
 
@@ -13,14 +34,25 @@ const TYPES = {
   "app.js": "text/javascript; charset=utf-8",
   "site-config.json": "application/json; charset=utf-8",
   "favicon.svg": "image/svg+xml",
+  "computer-agent.html": "text/html; charset=utf-8",
+  "port8080.html": "text/html; charset=utf-8",
+  "ollama.html": "text/html; charset=utf-8",
   "downloads.html": "text/html; charset=utf-8",
   "MAC-BUILD.md": "text/markdown; charset=utf-8",
 };
 
+// Determine which file set to use based on URL path
 function getFileSet(pathname) {
-  if (pathname.includes("/downloads") || pathname === "/downloads.html") {
-    return FILE_SETS.portal;
-  }
+  // Check for specific tool pages first
+  if (pathname === "/computer-agent.html") return FILE_SETS.portal;
+  if (pathname === "/port8080.html") return FILE_SETS.portal;
+  if (pathname === "/ollama.html") return FILE_SETS.portal;
+  if (pathname === "/downloads.html") return FILE_SETS.portal;
+  
+  // Main portal root serves index.html
+  if (pathname === "/" || pathname === "/index.html") return FILE_SETS.portal;
+  
+  // Default to original port8080 set
   return FILE_SETS.port8080;
 }
 

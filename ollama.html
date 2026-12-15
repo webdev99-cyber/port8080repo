@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ollama Models — Local LLMs</title>
+  <meta name="theme-color" content="#101310">
+  <meta name="description" content="Run large language models locally">
+  <link rel="canonical" href="https://port8080.dpdns.org/ollama.html">
+  <meta property="og:title" content="Ollama Models — Local LLMs">
+  <meta property="og:description" content="Run LLMs locally on your machine">
+  <meta property="og:url" content="https://port8080.dpdns.org/ollama.html">
+  <title>Ollama Models — Local LLMs</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="logo" href="index.html" aria-label="Return to portal">
+        <span class="logo-icon"></span>
+        <span class="logo-text">port<span class="logo-number">8080</span></span>
+      </a>
+      <nav class="main-nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="computer-agent.html">Computer Agent</a>
+        <a class="nav-link" href="port8080.html">Remote Desktop</a>
+        <a class="nav-link active" href="ollama.html">Ollama Models</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <div class="page-hero-badge">Ollama Models</div>
+        <h1>Ollama Models</h1>
+        <p>Run large language models locally on your machine.</p>
+      </div>
+    </section>
+
+    <section class="overview">
+      <div class="overview-card">
+        <h2>What are Ollama Models?</h2>
+        <p>Ollama lets you run large language models locally on your machine. Keep your data private, use models offline, and choose from a variety of sizes for different capabilities.</p>
+
+        <h3>Available Models</h3>
+        <ul>
+          <li><strong>phi-3:mini</strong> - 3.8B parameters, instant setup, "a little dumber" but fast</li>
+          <li><strong>phi-3:medium</strong> - 14B parameters, balanced capability and speed</li>
+          <li><strong>phi-3:large</strong> - More capable, larger resource requirements</li>
+        </ul>
+
+        <h3>Getting Started</h3>
+        <ol>
+          <li>Download Ollama from <a href="https://ollama.ai">https://ollama.ai</a></li>
+          <li>Install for your OS (macOS, Linux, Windows)</li>
+          <li>Pull a model: <code>ollama pull phi-3:mini</code></li>
+          <li>Configure Computer-Agent to use: <code>ollama://phi-3:mini</code></li>
+        </ol>
+
+        <a class="btn btn-primary" href="https://ollama.ai" target="_blank">Download Ollama ▶</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <a class="logo logo-white" href="index.html" aria-label="Return to portal">
+        <span class="logo-icon"></span>
+        <span class="logo-text">port<span class="logo-number">8080</span></span>
+      </a>
+      <p>Ollama Models — Local LLMs</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="computer-agent.html">Computer Agent</a>
+        <a href="port8080.html">Remote Desktop</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
