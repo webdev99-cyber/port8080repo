@@ -87,7 +87,7 @@ build(
 build_all_in_one()
 for platform, launcher, start_file, instructions in (
     ("macos", "mac", "start-mac.command", "Computer Agent for Mac (Developer Beta)\n\nOpen Start Computer Agent.app.\n"),
-    ("windows", "windows", "start-windows.bat", "Computer Agent for Windows (Developer Beta)\n\nOpen Start Computer Agent.vbs. It sets itself up and opens Computer Agent in your browser.\n"),
+    ("windows", "windows", "start-windows.bat", "Computer Agent for Windows (Developer Beta)\n\nDouble-click Start Computer Agent.exe.\n"),
     ("linux", "linux", "start-linux.sh", "Computer Agent for Linux (Developer Beta)\n\nOpen Computer Agent.desktop.\n"),
 ):
     build(platform, launcher, start_file, instructions, developer=True)
