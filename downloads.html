@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>port8080 — Downloads & Setup</title>
+  <meta name="theme-color" content="#0a0b09">
+  <meta name="description" content="Download and setup instructions for all portal tools">
+  <link rel="canonical" href="https://port8080.dpdns.org/downloads">
+  <meta property="og:title" content="port8080 — Downloads & Setup">
+  <meta property="og:description" content="Setup guides and download instructions">
+  <meta property="og:url" content="https://port8080.dpdns.org/downloads">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="logo" href="index.html" aria-label="port8080 home">
+        <span class="logo-icon" aria-hidden="true"></span>
+        <span class="logo-text">port<span class="logo-number">8080</span></span>
+      </a>
+      <nav class="main-nav">
+        <a class="nav-link active" href="index.html">Home</a>
+        <a class="nav-link" href="computer-agent.html">Computer Agent</a>
+        <a class="nav-link" href="port8080.html">Remote Desktop</a>
+        <a class="nav-link" href="ollama.html">Ollama Models</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-inner">
+          <span class="page-hero-badge">Downloads & Setup</span>
+          <h1>Get the tools running</h1>
+          <p>Download the host software for your operating system, or browse setup guides for the portal tools.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="overview">
+      <div class="container">
+        <div class="overview-card">
+          <h2>Download Host Software</h2>
+          <p>Each tool requires a host application on the computer you want to reach. The viewer device only needs a Chrome browser.</p>
+
+          <div class="download-grid">
+            <!-- Computer Agent -->
+            <article class="download-card">
+              <div class="platform-symbol" aria-hidden="true">🤖</div>
+              <div class="platform-meta">
+                <span class="platform-name">Computer Agent</span>
+                <span class="platform-detail">AI Computer Control</span>
+              </div>
+              <div class="download-section">
+                <h3>Host Installation</h3>
+                <ol>
+                  <li>Run: <code>cd port8080repo && ./run.command</code></li>
+                  <li>or: <code>venv/bin/python agent.py</code></li>
+                  <li>Browser auto-opens at <code>http://127.0.0.1:8765</code></li>
+                  <li>AI can now see and control your computer</li>
+                </ol>
+                <p><strong>Viewer device:</strong> Any Chrome browser. Open the private link shown in the host window.</p>
+              </div>
+              <a class="download-button" href="computer-agent.html">Open Computer Agent Guide ▶</a>
+              <p class="download-state">Free · Open source · Token-authenticated</p>
+            </article>
+
+            <!-- port8080 Remote Desktop -->
+            <article class="download-card">
+              <div class="platform-symbol" aria-hidden="true">🌐</div>
+              <div class="platform-meta">
+                <span class="platform-name">port8080 Remote Desktop</span>
+                <span class="platform-detail">Mac &amp; Windows</span>
+              </div>
+              <div class="download-section">
+                <h3>Host Quick Start</h3>
+                <ol>
+                  <li>Visit: <a href="https://port8080.dpdns.org/">https://port8080.dpdns.org/</a></li>
+                  <li>No installation — runs in Chrome browser</li>
+                  <li>Start the host on Mac or Windows computer</li>
+                  <li>Open the private link from the host window</li>
+                  <li>Control from any Chrome browser</li>
+                </ol>
+                <h4>macOS</h4>
+                <p>Free source build (avoids unsigned Mac download):</p>
+                <pre>python3 remote.py</pre>
+                <p>Or build from source: <a href="MAC-BUILD.md">MAC-BUILD.md</a></p>
+                <h4>Windows</h4>
+                <p>Release packages coming soon. Currently macOS-focused.</p>
+              </div>
+              <a class="download-button" href="port8080.html">Open Remote Desktop Guide ▶</a>
+              <p class="download-state">Free · No build step · Cloudflare Worker</p>
+            </article>
+
+            <!-- Ollama AI Models -->
+            <article class="download-card">
+              <div class="platform-symbol" aria-hidden="true">🦙</div>
+              <div class="platform-meta">
+                <span class="platform-name">Ollama AI Models</span>
+                <span class="platform-detail">Local LLMs</span>
+              </div>
+              <div class="download-section">
+                <h3>Installation</h3>
+                <ol>
+                  <li>Download from: <a href="https://ollama.ai">https://ollama.ai</a></li>
+                  <li>Install for your OS (macOS, Linux, Windows)</li>
+                  <li>Pull a model: <code>ollama pull phi-3:mini</code></li>
+                  <li>Default: 3.8B params, instant setup</li>
+                </ol>
+                <h3>Usage with Computer-Agent</h3>
+                <p>Configure during agent startup:</p>
+                <ul>
+                  <li>Choice [1]: Easy Ollama setup</li>
+                  <li>Agent uses: <code>ollama://phi-3:mini</code></li>
+                  <li>More capable models: specify version tag</li>
+                </ul>
+              </div>
+              <a class="download-button" href="https://ollama.ai" target="_blank" rel="noopener">Download Ollama ▶</a>
+              <p class="download-state">Free · Local · Private</p>
+            </article>
+          </div>
+
+          <div class="download-section" style="grid-column: 1 / -1;">
+            <h3>Setup Guides</h3>
+            <ul>
+              <li><a href="README.md">port8080 repo README</a> — Full project overview</li>
+              <li><a href="#">How It Works</a> — Three-step process</li>
+              <li><a href="#">AMS Format</a> — Automated Movement String</li>
+              <li><a href="#">Model Selection</a> — Phase 3 wizard</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-wrap">
+      <div class="faq-section">
+        <div class="section-head">
+          <p class="eyebrow">GOOD TO KNOW</p>
+          <h2>Before you start.</h2>
+        </div>
+        <div class="faq-grid">
+          <article>
+            <h3>Do I need to install anything?</h3>
+            <p>No! All viewer tools run in your browser. The host computer needs the agent software, but the control device just needs Chrome.</p>
+          </article>
+          <article>
+            <h3>Is the link safe to post publicly?</h3>
+            <p>No. The active link grants control of the host to anyone who has it. Only share it with someone you trust.</p>
+          </article>
+          <article>
+            <h3>Do the tools work on every network?</h3>
+            <p>Some networks block direct WebRTC connections. The portal's first release may not connect on those networks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <a class="logo logo-white" href="index.html" aria-label="port8080 home">
+        <span class="logo-icon" aria-hidden="true"></span>
+        <span class="logo-text">port<span class="logo-number">8080</span></span>
+      </a>
+      <span>Software Tools Portal, on your terms.</span>
+      <span>•</span>
+      <a href="https://github.com/webdev99-cyber/port8080repo" target="_blank" rel="noopener">GitHub</a>
+      <span>•</span>
+      <a href="#downloads">Downloads</a>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

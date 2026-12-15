@@ -11,6 +11,7 @@ const PORTAL_FILES = new Set([
   "computer-agent.html",
   "port8080.html",
   "ollama.html",
+  "downloads.html"
 ]);
 
 // Legacy set (original single-tool site)
