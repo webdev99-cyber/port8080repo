@@ -3,120 +3,192 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js");</script>
   <title>port8080 — Software Tools Portal</title>
-  <meta name="theme-color" content="#101310">
-  <meta name="description" content="Professional software tools portal">
+  <meta name="theme-color" content="#0a0b09">
+  <meta name="description" content="A curated portal of professional software tools for remote desktop control and AI computer interaction.">
   <link rel="canonical" href="https://port8080.dpdns.org/">
   <meta property="og:title" content="port8080 — Software Tools Portal">
-  <meta property="og:description" content="Professional software tools portal">
+  <meta property="og:description" content="Professional software tools for remote desktop control and AI computer interaction.">
   <meta property="og:url" content="https://port8080.dpdns.org/">
-  <title>port8080 — Software Tools Portal</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="header-content">
       <a class="logo" href="index.html" aria-label="port8080 home">
-        <span class="logo-icon"></span>
+        <span class="logo-icon" aria-hidden="true"></span>
         <span class="logo-text">port<span class="logo-number">8080</span></span>
       </a>
-      <nav class="main-nav">
-        <a class="nav-link" href="index.html">Home</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="index.html">Home</a>
         <a class="nav-link" href="computer-agent.html">Computer Agent</a>
         <a class="nav-link" href="port8080.html">Remote Desktop</a>
         <a class="nav-link" href="ollama.html">Ollama Models</a>
-        <a class="nav-link" href="downloads.html">Downloads</a>
       </nav>
     </div>
   </header>
 
-  <main class="page-content">
+  <main>
     <section class="hero">
-      <div class="hero-inner">
-        <div class="hero-badges">
-          <span class="badge badge-free">Free</span>
-          <span class="badge badge-open">Open Source</span>
-        </div>
-        <h1>Software Tools Portal</h1>
-        <p>Professional tools for remote desktop control and AI computer interaction. Choose a tool below and begin.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="computer-agent.html">Computer Agent</a>
-          <a class="btn btn-secondary" href="port8080.html">Remote Desktop</a>
-          <a class="btn btn-secondary" href="ollama.html">Ollama Models</a>
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-badges reveal">
+            <span class="badge badge-free">Free</span>
+            <span class="badge badge-open">Open Source</span>
+          </div>
+          <h1 class="reveal">Software tools,<br><em>beautifully simple.</em></h1>
+          <p class="reveal">A curated portal of professional tools for remote desktop control and AI computer interaction. Pick a tool and get started in seconds.</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="computer-agent.html">Explore Computer Agent <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-secondary" href="port8080.html">Remote Desktop</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="tools-grid">
-      <article class="tool-card">
-        <div class="tool-header">
-          <span class="tool-icon"></span>
-          <h3>Computer Agent</h3>
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">The collection</span>
+          <h2>Three tools, one portal.</h2>
+          <p>Each tool is built to be powerful, private, and effortless to run. Choose what you need.</p>
         </div>
-        <div class="tool-body">
-          <p>Let an AI see and control your computer through a browser interface. Screenshot, click, type, key commands, and shell access. Includes Automated Movement String (AMS) for repetitive tasks.</p>
-          <ul class="features">
-            <li>AI-powered computer control</li>
-            <li>AMS: Automated Movement String</li>
-            <li>Easy Ollama setup or Detailed API config</li>
-            <li>Token-authenticated sessions</li>
-          </ul>
-          <a class="tool-link" href="computer-agent.html">View Details ▶</a>
-        </div>
-      </article>
 
-      <article class="tool-card">
-        <div class="tool-header">
-          <span class="tool-icon"></span>
-          <h3>port8080 Remote Desktop</h3>
-        </div>
-        <div class="tool-body">
-          <p>Remote desktop tool for controlling your Mac or Windows computer from Chrome. WebRTC streaming with low latency. Start the host, open its private link, and control from any device.</p>
-          <ul class="features">
-            <li>WebRTC streaming</li>
-            <li>macOS &amp; Windows support</li>
-            <li>No installation needed</li>
-            <li>Private links</li>
-          </ul>
-          <a class="tool-link" href="port8080.html">View Details ▶</a>
-        </div>
-      </article>
+        <div class="tools-grid">
+          <article class="tool-card reveal">
+            <div class="tool-header">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="3"/>
+                  <rect x="9" y="9" width="6" height="6" rx="1"/>
+                  <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>
+                </svg>
+              </span>
+              <h3>Computer Agent</h3>
+            </div>
+            <div class="tool-body">
+              <p>Let an AI see and control your computer through a clean browser interface. Screenshots, clicks, typing, and shell access, all in one place.</p>
+              <ul class="features">
+                <li>AI-powered computer control</li>
+                <li>AMS for repetitive tasks</li>
+                <li>Ollama or API model setup</li>
+                <li>Token-authenticated sessions</li>
+              </ul>
+              <a class="tool-link" href="computer-agent.html">View details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
 
-      <article class="tool-card">
-        <div class="tool-header">
-          <span class="tool-icon"></span>
-          <h3>Ollama Models</h3>
+          <article class="tool-card reveal">
+            <div class="tool-header">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.5" y="4" width="19" height="13" rx="2.5"/>
+                  <path d="M8 21h8M12 17v4"/>
+                </svg>
+              </span>
+              <h3>port8080 Remote Desktop</h3>
+            </div>
+            <div class="tool-body">
+              <p>Control your Mac or Windows machine from any Chrome browser. WebRTC streaming delivers low-latency video with no installation required.</p>
+              <ul class="features">
+                <li>WebRTC low-latency streaming</li>
+                <li>macOS &amp; Windows support</li>
+                <li>No install, runs in Chrome</li>
+                <li>Private, temporary links</li>
+              </ul>
+              <a class="tool-link" href="port8080.html">View details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="tool-card reveal">
+            <div class="tool-header">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1 0 8v1a4 4 0 0 1-8 0v-1a4 4 0 0 1 0-8V7a4 4 0 0 1 4-4Z"/>
+                  <path d="M12 3v18"/>
+                </svg>
+              </span>
+              <h3>Ollama Models</h3>
+            </div>
+            <div class="tool-body">
+              <p>Run large language models locally on your own machine. Keep data private and pick from lightweight to high-capability models.</p>
+              <ul class="features">
+                <li>Local, private LLM execution</li>
+                <li>phi-3:mini (3.8B params)</li>
+                <li>Medium &amp; large variants</li>
+                <li>Works offline</li>
+              </ul>
+              <a class="tool-link" href="ollama.html">View details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
         </div>
-        <div class="tool-body">
-          <p>Run large language models locally on your machine. Easy setup for Computer-Agent Phase 3. Lightweight models like phi-3:mini for instant use, or larger models for more capability.</p>
-          <ul class="features">
-            <li>Local LLM execution</li>
-            <li>phi-3:mini (3.8B params)</li>
-            <li>phi-3:medium &amp; large</li>
-            <li>Private &amp; secure</li>
-          </ul>
-          <a class="tool-link" href="ollama.html">View Details ▶</a>
-        </div>
-      </article>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-content">
-      <a class="logo logo-white" href="index.html" aria-label="port8080 home">
-        <span class="logo-icon"></span>
-        <span class="logo-text">port<span class="logo-number">8080</span></span>
-      </a>
-      <p>Professional software tools portal. Token-authenticated sessions.</p>
-      <div class="footer-links">
-        <a href="computer-agent.html">Computer Agent</a>
-        <a href="port8080.html">Remote Desktop</a>
-        <a href="ollama.html">Ollama Models</a>
-        <a href="downloads.html">Downloads</a>
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a class="logo logo-white" href="index.html" aria-label="port8080 home">
+            <span class="logo-icon" aria-hidden="true"></span>
+            <span class="logo-text">port<span class="logo-number">8080</span></span>
+          </a>
+          <p>Professional software tools for remote desktop control and AI computer interaction.</p>
+        </div>
+        <div class="footer-nav">
+          <div class="footer-nav-col">
+            <h4>Tools</h4>
+            <a href="computer-agent.html">Computer Agent</a>
+            <a href="port8080.html">Remote Desktop</a>
+            <a href="ollama.html">Ollama Models</a>
+          </div>
+          <div class="footer-nav-col">
+            <h4>Resources</h4>
+            <a href="https://github.com/webdev99-cyber/port8080repo" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://ollama.ai" target="_blank" rel="noopener">Ollama</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 port8080</span>
+        <span>Built for the web &middot; Runs on Cloudflare</span>
       </div>
     </div>
   </footer>
-  <script src="app.js" defer></script>
+
+  <script>
+    (function () {
+      var els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach(function (el) { el.classList.add("in"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function (el, i) {
+        el.style.transitionDelay = (i % 3) * 60 + "ms";
+        io.observe(el);
+      });
+      document.querySelectorAll(".tool-card").forEach(function (card) {
+        card.addEventListener("mousemove", function (e) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+          card.style.setProperty("--my", (e.clientY - r.top) + "px");
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

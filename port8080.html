@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>port8080 Remote Desktop</title>
-  <meta name="theme-color" content="#101310">
-  <meta name="description" content="Remote desktop tool for Mac & Windows">
+  <script>document.documentElement.classList.add("js");</script>
+  <title>port8080 Remote Desktop — Control from Chrome</title>
+  <meta name="theme-color" content="#0a0b09">
+  <meta name="description" content="Remote desktop for Mac and Windows. Control your machine from any Chrome browser with low-latency WebRTC streaming.">
   <link rel="canonical" href="https://port8080.dpdns.org/port8080.html">
   <meta property="og:title" content="port8080 Remote Desktop">
-  <meta property="og:description" content="Remote desktop tool for Mac and Windows">
+  <meta property="og:description" content="Control your Mac or Windows machine from any Chrome browser.">
   <meta property="og:url" content="https://port8080.dpdns.org/port8080.html">
-  <title>port8080 Remote Desktop</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="header-content">
-      <a class="logo" href="index.html" aria-label="Return to portal">
-        <span class="logo-icon"></span>
+      <a class="logo" href="index.html" aria-label="port8080 home">
+        <span class="logo-icon" aria-hidden="true"></span>
         <span class="logo-text">port<span class="logo-number">8080</span></span>
       </a>
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Main navigation">
         <a class="nav-link" href="index.html">Home</a>
         <a class="nav-link" href="computer-agent.html">Computer Agent</a>
         <a class="nav-link active" href="port8080.html">Remote Desktop</a>
@@ -30,56 +33,90 @@
     </div>
   </header>
 
-  <main class="page-content">
+  <main>
     <section class="page-hero">
-      <div class="page-hero-inner">
-        <div class="page-hero-badge">Remote Desktop</div>
-        <h1>port8080 Remote Desktop</h1>
-        <p>Control your computer from any Chrome browser.</p>
+      <div class="container">
+        <div class="page-hero-inner">
+          <span class="page-hero-badge">Remote Desktop</span>
+          <h1>port8080 Remote Desktop</h1>
+          <p>Control your Mac or Windows computer from any Chrome browser. Low-latency WebRTC streaming, no installation, and private temporary links.</p>
+        </div>
       </div>
     </section>
 
     <section class="overview">
-      <div class="overview-card">
-        <h2>What is port8080 Remote Desktop?</h2>
-        <p>A remote desktop solution that lets you control your Mac or Windows computer from any Chrome browser. Uses WebRTC streaming for low-latency video and audio transmission.</p>
+      <div class="container">
+        <div class="overview-card">
+          <h2>What it does</h2>
+          <p>port8080 Remote Desktop turns your browser into a window into another machine. Start a host on the computer you want to reach, share its private link, and control it live from anywhere Chrome runs.</p>
 
-        <h3>Features</h3>
-        <ul>
-          <li><strong>WebRTC streaming:</strong> Low-latency video transmission</li>
-          <li><strong>macOS host:</strong> Free source build, avoids unsigned Mac download</li>
-          <li><strong>Windows host:</strong> Release packages coming soon</li>
-          <li><strong>No installation:</strong> Runs entirely in Chrome browser</li>
-          <li><strong>Private links:</strong> Shareable temporary access links</li>
-        </ul>
+          <h3>Key features</h3>
+          <ul>
+            <li><strong>WebRTC streaming:</strong> low-latency video and responsive input.</li>
+            <li><strong>Cross-platform hosts:</strong> native builds for macOS and Windows.</li>
+            <li><strong>Zero install viewer:</strong> everything runs in a standard browser.</li>
+            <li><strong>Private by design:</strong> temporary links you control and revoke.</li>
+          </ul>
 
-        <h3>How It Works</h3>
-        <ol>
-          <li>Start the host on the computer you want to reach</li>
-          <li>View the live desktop in your browser</li>
-          <li>Use your mouse and keyboard to control the remote machine</li>
-          <li>Stop the host when finished</li>
-        </ol>
+          <h3>How it works</h3>
+          <ol>
+            <li>Start the host on the computer you want to reach.</li>
+            <li>Copy the private link it generates.</li>
+            <li>Open the link in Chrome on any device.</li>
+            <li>Control the remote machine with your mouse and keyboard.</li>
+          </ol>
 
-        <a class="btn btn-primary" href="#" onclick="window.open('https://port8080.dpdns.org/', '_blank')">Try Remote Desktop ▶</a>
+          <a class="btn btn-primary" href="https://port8080.dpdns.org/" target="_blank" rel="noopener">Open Remote Desktop <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-content">
-      <a class="logo logo-white" href="index.html" aria-label="Return to portal">
-        <span class="logo-icon"></span>
-        <span class="logo-text">port<span class="logo-number">8080</span></span>
-      </a>
-      <p>port8080 Remote Desktop</p>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="computer-agent.html">Computer Agent</a>
-        <a href="ollama.html">Ollama Models</a>
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a class="logo logo-white" href="index.html" aria-label="port8080 home">
+            <span class="logo-icon" aria-hidden="true"></span>
+            <span class="logo-text">port<span class="logo-number">8080</span></span>
+          </a>
+          <p>Professional software tools for remote desktop control and AI computer interaction.</p>
+        </div>
+        <div class="footer-nav">
+          <div class="footer-nav-col">
+            <h4>Tools</h4>
+            <a href="computer-agent.html">Computer Agent</a>
+            <a href="port8080.html">Remote Desktop</a>
+            <a href="ollama.html">Ollama Models</a>
+          </div>
+          <div class="footer-nav-col">
+            <h4>Resources</h4>
+            <a href="https://github.com/webdev99-cyber/port8080repo" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://ollama.ai" target="_blank" rel="noopener">Ollama</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 port8080</span>
+        <span>Built for the web &middot; Runs on Cloudflare</span>
       </div>
     </div>
   </footer>
-  <script src="app.js" defer></script>
+
+  <script>
+    (function () {
+      var els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach(function (el) { el.classList.add("in"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
