@@ -16,7 +16,7 @@
   </header>
 
   <main id="bootView">
-    <section class="setup-shell boot-shell"><div class="setup-brand"><span class="brand-mark">✳</span><span>COMPUTER AGENT</span></div><h1>Opening your app</h1><p class="setup-lead">Getting things ready…</p><div class="boot-spinner" aria-label="Loading"></div></section>
+    <section class="setup-shell boot-shell"><div class="setup-brand"><span class="brand-mark">✳</span><span>COMPUTER AGENT</span></div><h1 id="bootTitle">Opening your app</h1><p id="bootMessage" class="setup-lead">Getting things ready…</p><div id="bootSpinner" class="boot-spinner" aria-label="Loading"></div><button id="bootRetry" type="button" hidden onclick="location.reload()">Try again</button></section>
   </main>
 
   <main id="setupView" hidden>
@@ -93,5 +93,15 @@
   </main>
   <dialog id="confirmBox"><p id="confirmText"></p><details><summary>See what it wants to do</summary><pre id="confirmDetails"></pre></details><div class="row"><button id="allow">Allow</button><button id="deny" class="sec">Don't allow</button></div></dialog>
   <script type="module" src="app.js?v=2.3"></script>
+  <script>
+    setTimeout(() => {
+      const boot = document.getElementById('bootView');
+      if (!boot || boot.hidden) return;
+      document.getElementById('bootTitle').textContent = 'The app is taking longer than expected';
+      document.getElementById('bootMessage').textContent = 'Try again. If it still does not open, close this tab and start Computer Agent again.';
+      document.getElementById('bootSpinner').hidden = true;
+      document.getElementById('bootRetry').hidden = false;
+    }, 20000);
+  </script>
 </body>
 </html>

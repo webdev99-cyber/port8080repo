@@ -4,7 +4,7 @@ scriptPath = WScript.ScriptFullName
 zipPosition = InStr(1, scriptPath, ".zip\", vbTextCompare)
 If zipPosition > 0 Then
   zipPath = Left(scriptPath, zipPosition + 3)
-  folder = Left(zipPath, InStrRev(zipPath, "\") - 1) & "\Computer Agent"
+  folder = shell.ExpandEnvironmentStrings("%LOCALAPPDATA%") & "\Computer Agent"
   Set shellApp = CreateObject("Shell.Application")
   Set zipContents = shellApp.NameSpace(zipPath)
   If zipContents Is Nothing Then
