@@ -61,23 +61,22 @@
           <ol>
             <li>Download and extract the Computer Agent package, then run the launcher for your operating system.</li>
             <li>Your browser auto-opens at <code>http://127.0.0.1:8765</code>.</li>
-            <li>The local interface opens in your default browser and shows first-run setup. Choose Ollama or an API provider, connect, and select a model before your first chat.</li>
+            <li>The app opens in your browser. Choose Ollama for one-click setup, or connect an AI service you already use.</li>
           </ol>
 
           <div class="download-section">
             <h3>Download & Install Computer Agent</h3>
             <p>Follow these steps to get the agent running on your machine:</p>
             <ol>
-              <li><b>Prerequisites:</b> Python 3.10+ and internet access for setup. Supported targets are macOS, Windows, and Linux X11; Linux Wayland is unsupported.</li>
-              <li><b>Download:</b> <a href="downloads/computer-agent.zip">Computer Agent source bundle (.zip)</a>, then extract it.</li>
-              <li><b>macOS:</b> In Terminal, run <code>cd computer-agent && ./start-mac.command</code>.</li>
-              <li><b>Windows:</b> In the extracted folder, double-click <code>start-windows.bat</code>.</li>
-              <li><b>Linux:</b> In a terminal, run <code>cd computer-agent && ./start-linux.sh</code>. Wayland is not supported by the current input backend.</li>
-              <li><b>Browser opens:</b> at <code>http://127.0.0.1:8765</code>.</li>
-              <li><b>Choose AI:</b> In the first-run setup, connect a running Ollama installation or enter a hosted provider API key, then choose a model. Ollama is optional and is not bundled.</li>
-              <li><b>Privacy:</b> The agent UI is local to this computer. Never expose its port to the public internet.</li>
+              <li><b>Download:</b> <a href="downloads/computer-agent.zip">Computer Agent (.zip)</a>, then open the folder it creates.</li>
+              <li><b>Mac:</b> Double-click <code>Start Computer Agent.app</code>.</li>
+              <li><b>Windows:</b> Double-click <code>Start Computer Agent.vbs</code>.</li>
+              <li><b>Linux:</b> Open <code>Computer-Agent.desktop</code> in an X11 desktop session.</li>
+              <li>The app opens automatically. Choose <b>Use Ollama</b> for an automatic local setup, or connect an AI service you already use.</li>
+              <li>If Ollama is missing, Computer Agent installs it and downloads a local vision model. The first download is about 2 GB.</li>
+              <li>On Mac, allow Screen Recording and Accessibility if asked. Linux Wayland, phones, and Chromebooks are not supported as host computers.</li>
             </ol>
-            <p><b>Model setup:</b> The app opens to guided setup before chat. You can change provider and model later in Settings. Hosted providers require your own API key.</p>
+            <p><b>Ollama:</b> Computer Agent checks for an existing Ollama installation. If it finds one, it uses it automatically.</p>
             <a class="btn btn-primary" href="downloads/computer-agent.zip">Download Computer Agent</a>
           </div>
         </div>

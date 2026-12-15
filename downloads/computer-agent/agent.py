@@ -4,14 +4,17 @@ Run the platform launcher in this folder, then complete setup in the browser.
 """
 
 import argparse
+import json
 import secrets
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
 import time
 import base64
 import io
-import json
 import os
-import subprocess
-import sys
 import webbrowser
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
@@ -22,6 +25,8 @@ from pathlib import Path
 # Constants
 VERSION = "2.1"
 PORT = int(os.environ.get('PORT', '8765'))
+OLLAMA_API = 'http://127.0.0.1:11434'
+OLLAMA_MODEL = 'qwen3-vl:2b'
 UI = Path(__file__).parent / 'ui'
 STORE = Path.home() / '.computer-agent' / 'store.json'
 TOKEN = secrets.token_hex(16)
@@ -29,6 +34,181 @@ K = {'k': 1.0}
 KEYS = {'cmd': 'command', 'meta': 'command', 'super': 'win', 'return': 'enter', 'esc': 'escape', 'del': 'delete', 'ctrl': 'ctrl'}
 TYPES = {'index.html': 'text/html', 'app.js': 'text/javascript', 'providers.js': 'text/javascript', 'style.css': 'text/css'}
 GUI_TOOLS = {'screenshot', 'click', 'type', 'key', 'scroll'}
+OLLAMA_STATE = {'phase': 'idle', 'message': '', 'progress': 0, 'models': [], 'model': '', 'error': ''}
+OLLAMA_LOCK = threading.Lock()
+OLLAMA_THREAD = None
+
+def _set_ollama_state(**values):
+    with OLLAMA_LOCK: OLLAMA_STATE.update(values)
+
+def _ollama_state():
+    with OLLAMA_LOCK: return dict(OLLAMA_STATE)
+
+def _ollama_app():
+    if sys.platform == 'darwin':
+        for app in (Path.home() / 'Applications' / 'Ollama.app', Path('/Applications/Ollama.app')):
+            if app.exists(): return app
+    if os.name == 'nt':
+        local = Path(os.environ.get('LOCALAPPDATA', '')) / 'Programs' / 'Ollama'
+        for name in ('Ollama app.exe', 'Ollama.exe'):
+            app = local / name
+            if app.exists(): return app
+    return None
+
+def _ollama_binary():
+    found = shutil.which('ollama')
+    if found: return Path(found)
+    if sys.platform == 'darwin':
+        app = _ollama_app()
+        if app: return app / 'Contents' / 'Resources' / 'ollama'
+    if os.name == 'nt':
+        local = Path(os.environ.get('LOCALAPPDATA', '')) / 'Programs' / 'Ollama' / 'ollama.exe'
+        if local.exists(): return local
+    return None
+
+def _ollama_models():
+    try:
+        req = Request(f'{OLLAMA_API}/api/tags', headers={'Accept': 'application/json'})
+        with urlopen(req, timeout=3) as r: data = json.loads(r.read())
+        return [m.get('name') for m in data.get('models', []) if m.get('name')]
+    except Exception: return []
+
+def _ollama_running():
+    try:
+        with urlopen(f'{OLLAMA_API}/api/tags', timeout=2) as r: return r.status == 200
+    except Exception: return False
+
+def _ollama_installed():
+    return bool(_ollama_binary() or _ollama_app() or _ollama_running())
+
+def _vision_model(name):
+    n = name.lower()
+    gemma3 = n.startswith('gemma3') and not any(x in n for x in (':1b', ':270m'))
+    return gemma3 or any(x in n for x in ('-vl', ':vl', 'vision', 'llava', 'moondream', 'minicpm-v', 'gemma3n'))
+
+def _preferred_ollama_model(models):
+    if OLLAMA_MODEL in models: return OLLAMA_MODEL
+    return next((m for m in models if _vision_model(m)), '')
+
+def _download_ollama_file(url, dest, label):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    req = Request(url, headers={'User-Agent': 'Computer-Agent/2.1'})
+    with urlopen(req, timeout=60) as response, dest.open('wb') as out:
+        total = int(response.headers.get('content-length') or 0); done = 0
+        while True:
+            chunk = response.read(1024 * 1024)
+            if not chunk: break
+            out.write(chunk); done += len(chunk)
+            pct = min(99, round(done * 100 / total)) if total else 0
+            _set_ollama_state(phase='installing', message=label, progress=pct)
+
+def _install_ollama():
+    work = Path.home() / '.computer-agent' / 'installers'
+    if sys.platform == 'darwin':
+        dmg = work / 'Ollama.dmg'
+        _set_ollama_state(phase='installing', message='Downloading Ollama…', progress=0)
+        _download_ollama_file('https://ollama.com/download/Ollama.dmg', dmg, 'Downloading Ollama…')
+        mount = Path(tempfile.mkdtemp(prefix='computer-agent-ollama-'))
+        try:
+            subprocess.run(['hdiutil', 'attach', '-readonly', '-nobrowse', '-mountpoint', str(mount), str(dmg)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=120)
+            source = mount / 'Ollama.app'
+            if not source.exists():
+                found = next(mount.glob('*.app'), None)
+                if not found: raise RuntimeError('The Ollama download did not contain its app.')
+                source = found
+            destination = Path.home() / 'Applications' / 'Ollama.app'
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            _set_ollama_state(phase='installing', message='Installing Ollama…', progress=100)
+            shutil.copytree(source, destination, dirs_exist_ok=True)
+        finally:
+            subprocess.run(['hdiutil', 'detach', str(mount)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+            shutil.rmtree(mount, ignore_errors=True)
+        _set_ollama_state(phase='starting', message='Starting Ollama…', progress=100)
+        subprocess.Popen(['open', '-a', str(destination)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        return
+    if os.name == 'nt':
+        script = work / 'ollama-install.ps1'
+        _set_ollama_state(phase='installing', message='Downloading Ollama…', progress=0)
+        _download_ollama_file('https://ollama.com/install.ps1', script, 'Downloading Ollama…')
+        powershell = shutil.which('powershell.exe') or shutil.which('powershell') or 'powershell.exe'
+        _set_ollama_state(phase='installing', message='Installing Ollama…', progress=100)
+        flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
+        proc = subprocess.Popen([powershell, '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(script)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=flags)
+        deadline = time.time() + 240
+        while proc.poll() is None and time.time() < deadline:
+            if _ollama_running(): return
+            time.sleep(1)
+        if proc.poll() not in (0, None): raise RuntimeError('Ollama could not be installed.')
+        return
+    script = work / 'ollama-install.sh'
+    _set_ollama_state(phase='installing', message='Downloading Ollama…', progress=0)
+    _download_ollama_file('https://ollama.com/install.sh', script, 'Downloading Ollama…')
+    _set_ollama_state(phase='installing', message='Installing Ollama…', progress=100)
+    if os.geteuid() == 0: command = ['/bin/sh', str(script)]
+    elif shutil.which('pkexec'): command = [shutil.which('pkexec'), '/bin/sh', str(script)]
+    else: raise RuntimeError('Your computer could not open its system permission window.')
+    proc = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    deadline = time.time() + 300
+    while proc.poll() is None and time.time() < deadline:
+        if _ollama_running(): return
+        time.sleep(1)
+    if proc.poll() not in (0, None): raise RuntimeError('Ollama could not be installed.')
+
+def _start_ollama():
+    if _ollama_running(): return
+    app = _ollama_app()
+    binary = _ollama_binary()
+    if sys.platform == 'darwin' and app:
+        subprocess.Popen(['open', '-a', str(app)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    elif os.name == 'nt' and app and app.suffix.lower() == '.exe' and app.name.lower() == 'ollama app.exe':
+        subprocess.Popen([str(app)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    elif binary:
+        subprocess.Popen([str(binary), 'serve'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    else: raise RuntimeError('Ollama is not installed yet.')
+    deadline = time.time() + 30
+    while time.time() < deadline:
+        if _ollama_running(): return
+        time.sleep(1)
+    raise RuntimeError('Ollama did not start.')
+
+def _pull_ollama_model():
+    _set_ollama_state(phase='model', message='Downloading the AI model…', progress=0)
+    body = json.dumps({'model': OLLAMA_MODEL, 'stream': True}).encode()
+    req = Request(f'{OLLAMA_API}/api/pull', data=body, headers={'content-type': 'application/json'})
+    with urlopen(req, timeout=180) as response:
+        for line in response:
+            if not line.strip(): continue
+            item = json.loads(line)
+            if item.get('error'): raise RuntimeError(item['error'])
+            total = int(item.get('total') or 0); done = int(item.get('completed') or 0)
+            msg = item.get('status') or 'Downloading the AI model…'
+            pct = min(99, round(done * 100 / total)) if total else 0
+            _set_ollama_state(phase='model', message='Downloading the AI model…', progress=pct)
+
+def _ollama_setup_worker():
+    try:
+        if not _ollama_installed(): _install_ollama()
+        _set_ollama_state(phase='starting', message='Starting Ollama…', progress=100)
+        _start_ollama()
+        models = _ollama_models()
+        model = _preferred_ollama_model(models)
+        if not model:
+            _pull_ollama_model()
+            models = _ollama_models()
+            model = OLLAMA_MODEL if OLLAMA_MODEL in models else _preferred_ollama_model(models)
+        if not model: raise RuntimeError('The AI model did not finish downloading.')
+        _set_ollama_state(phase='complete', message='Ready', progress=100, models=models, model=model, error='')
+    except Exception as e:
+        _set_ollama_state(phase='failed', message='Could not finish automatic setup.', progress=0, error=str(e))
+
+def _begin_ollama_setup():
+    global OLLAMA_THREAD
+    with OLLAMA_LOCK:
+        if OLLAMA_THREAD and OLLAMA_THREAD.is_alive(): return False
+        OLLAMA_STATE.update({'phase': 'starting', 'message': 'Getting Ollama ready…', 'progress': 0, 'models': [], 'model': '', 'error': ''})
+        OLLAMA_THREAD = threading.Thread(target=_ollama_setup_worker, daemon=True)
+        OLLAMA_THREAD.start()
+    return True
 
 # AMS Template Library - pre-built patterns for common tasks
 AMS_TEMPLATES = {
@@ -169,6 +349,12 @@ class H(BaseHTTPRequestHandler):
             if not self.authed(): return self.send(403, {})
             sp = Path.home() / '.computer-agent' / 'store.json'
             return self.send(200, sp.read_bytes() if sp.exists() else b'{}')
+        if path == '/ollama/status':
+            if not self.authed(): return self.send(403, {})
+            running = _ollama_running()
+            models = _ollama_models() if running else []
+            state = _ollama_state()
+            return self.send(200, {**state, 'installed': bool(_ollama_binary() or _ollama_app() or running), 'running': running, 'models': models, 'availableModel': _preferred_ollama_model(models)})
         name = 'index.html' if path == '/' else path.lstrip('/')
         if name not in TYPES: return self.send(404, {})
         cookie = {'set-cookie': f't={TOKEN}; HttpOnly; SameSite=Strict; Path=/'} if name == 'index.html' else {}
@@ -182,6 +368,9 @@ class H(BaseHTTPRequestHandler):
             (Path.home() / '.computer-agent' / 'store.json').write_text(json.dumps(d))
             os.chmod(Path.home() / '.computer-agent' / 'store.json', 0o600)
             return self.send(200, {})
+        if self.path == '/ollama/setup':
+            _begin_ollama_setup()
+            return self.send(202, _ollama_state())
         if self.path == '/proxy':
             try:
                 url = str(d['url'])
@@ -288,8 +477,6 @@ def main():
     parser.add_argument("--no-ui", action="store_true", help="skip auto-browser")
     args = parser.parse_args()
     if args.minutes < 1: sys.exit("--minutes must be at least 1")
-
-    print("[setup] Choose Ollama or an API provider in the browser setup window.")
 
     run_agent(args.port, args.minutes, auto_ui=not args.no_ui)
 

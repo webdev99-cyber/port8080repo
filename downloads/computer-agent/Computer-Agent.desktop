@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Computer Agent
+Comment=Open your AI computer assistant
+Exec=/bin/sh -c 'cd "$(dirname "%k")" && ./start-linux.sh'
+Icon=computer
+Terminal=false
+Categories=Utility;

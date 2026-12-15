@@ -56,6 +56,11 @@ button.sec { background: none; color: var(--fg); border: 1px solid var(--line); 
 
 /* First run */
 #setupView { align-items: center; justify-content: center; overflow-y: auto; padding: 28px 18px; background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--glow) 20%, transparent), transparent 54%), var(--bg); }
+#bootView { align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--glow) 20%, transparent), transparent 54%), var(--bg); }
+.boot-shell { text-align: center; }
+.boot-shell .setup-brand { justify-content: center; }
+.boot-spinner { width: 25px; height: 25px; margin: 24px auto 0; border: 3px solid var(--line); border-top-color: var(--acc); border-radius: 50%; animation: bootspin .8s linear infinite; }
+@keyframes bootspin { to { transform: rotate(360deg); } }
 .setup-shell { width: min(100%, 600px); padding: clamp(22px, 5vw, 42px); border: 1px solid var(--line); border-radius: 24px; background: color-mix(in srgb, var(--card) 94%, transparent); box-shadow: 0 24px 90px #321b5426; }
 .setup-brand { display: flex; align-items: center; gap: 9px; color: var(--mut); font-size: 11px; font-weight: 750; letter-spacing: .13em; }
 .brand-mark { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 9px; color: white; font-size: 18px; letter-spacing: 0; background: linear-gradient(145deg, #c596ff, #7641d5); box-shadow: 0 4px 18px #9865f455; }
@@ -79,6 +84,9 @@ button.sec { background: none; color: var(--fg); border: 1px solid var(--line); 
 .field-help { margin: 8px 0 0; color: var(--mut); font-size: 12px; font-weight: 400; }
 .field-help code { color: var(--fg); }
 .setup-external { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 650; }
+.ollama-message { min-height: 24px; margin: 4px 0 10px; color: var(--fg); font-weight: 650; }
+#ollamaProgress { display: block; width: 100%; height: 8px; margin: 10px 0 15px; accent-color: var(--acc); }
+#ollamaFields button { margin: 6px 8px 0 0; }
 .connect-row { display: flex; align-items: center; gap: 10px; margin-top: 13px; }
 .connect-row button { padding: 9px 14px; border-radius: 9px; }
 #setupStatus { color: var(--mut); font-size: 12px; overflow-wrap: anywhere; }
@@ -89,5 +97,11 @@ button.sec { background: none; color: var(--fg); border: 1px solid var(--line); 
 #finishSetup { flex: 0 0 auto; padding: 10px 16px; border-radius: 10px; }
 #finishSetup:disabled { cursor: not-allowed; opacity: .45; }
 .setup-privacy { margin: 14px 0 0; color: var(--mut); font-size: 11px; text-align: center; }
+.model-picker { width: 100%; max-width: 900px; margin: 0 auto; color: var(--mut); font-size: 12px; }
+.model-picker summary, .advanced-settings summary { width: fit-content; cursor: pointer; color: var(--mut); }
+.model-picker .picker { margin-top: 8px; }
+.advanced-settings { margin: 9px 0 14px; }
+.advanced-settings[open] { padding: 10px 0; }
+.advanced-settings section { margin-top: 9px; }
 @media (max-width: 520px) { #setupView { padding: 14px 10px; align-items: flex-start; } .setup-shell { padding: 21px 17px; border-radius: 18px; } .setup-option { gap: 10px; padding: 12px; } .option-icon { flex-basis: 36px; width: 36px; height: 36px; } .setup-footer { align-items: flex-start; flex-direction: column; } #finishSetup { width: 100%; } }
 @media (max-width: 560px) { header { padding: 7px 8px; } main { padding: 9px; } .picker { grid-template-columns: 1fr; gap: 5px; } #form { border-radius: 13px; } #log > div { max-width: 96%; } }

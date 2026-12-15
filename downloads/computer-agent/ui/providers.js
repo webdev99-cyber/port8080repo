@@ -4,7 +4,8 @@ export const PROVIDERS = {
   anthropic: { name: 'Claude (Anthropic)', base: 'https://api.anthropic.com/v1', model: 'claude-sonnet-5-5', keyUrl: 'https://console.anthropic.com/settings/keys' },
   openai: { name: 'ChatGPT (OpenAI)', base: 'https://api.openai.com/v1', model: 'gpt-5', keyUrl: 'https://platform.openai.com/api-keys' },
   google: { name: 'Gemini (Google)', base: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-2.5-pro', keyUrl: 'https://aistudio.google.com/apikey' },
-  custom: { name: 'Custom (OpenAI-compatible)', base: '', model: '', keyUrl: '' },
+  openrouter: { name: 'OpenRouter', base: 'https://openrouter.ai/api/v1', model: '', keyUrl: 'https://openrouter.ai/keys' },
+  custom: { name: 'Other AI service', base: '', model: '', keyUrl: '' },
   ollama: { name: 'Ollama (local)', base: 'http://127.0.0.1:11434/v1', model: '', keyUrl: '' },
 };
 
