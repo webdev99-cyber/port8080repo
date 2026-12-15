@@ -3,26 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>document.documentElement.classList.add("js");</script>
   <title>Computer Agent — AI Computer Control</title>
   <meta name="theme-color" content="#0a0b09">
-  <meta name="description" content="Control your computer from any browser with an AI agent that can see the screen and act on it.">
+  <meta name="description" content="AI agent that gives a model control of your computer through a browser interface">
   <link rel="canonical" href="https://port8080.dpdns.org/computer-agent.html">
   <meta property="og:title" content="Computer Agent — AI Computer Control">
-  <meta property="og:description" content="Control your computer from any browser with an AI agent.">
+  <meta property="og:description" content="AI computer control through browser interface">
   <meta property="og:url" content="https://port8080.dpdns.org/computer-agent.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <style>
-    :root {
-      --accent: var(--agent-accent);
-      --accent-2: var(--agent-accent-2);
-      --accent-ink: var(--agent-accent-ink);
-    }
-  </style>
 </head>
 <body>
   <header class="site-header">
@@ -46,7 +38,7 @@
         <div class="page-hero-inner">
           <span class="page-hero-badge">AI Computer Control</span>
           <h1>Computer Agent</h1>
-          <p>Let an AI model see your screen and act on it. Take screenshots, click, type, and run shell commands through a clean browser interface.</p>
+          <p>Let an AI model see your screen and act on it through a clean browser interface. Take screenshots, click, type, and run shell commands.</p>
         </div>
       </div>
     </section>
@@ -54,27 +46,40 @@
     <section class="overview">
       <div class="container">
         <div class="overview-card">
-          <h2>What it does</h2>
-          <p>Computer Agent connects an AI model to your machine. It captures your screen, understands what it sees, and performs actions like clicking and typing. Everything runs locally through a private, token-authenticated web interface.</p>
-          <p>For repetitive work, it supports <strong>AMS</strong> (Automated Movement String): a compact format that runs a whole sequence of actions in one batch, with no back-and-forth delays.</p>
+          <h2>What is Computer Agent?</h2>
+          <p>Computer Agent is a local server plus chat window that lets an AI model see and control this computer. It runs entirely on the machine you choose, with token-authenticated sessions.</p>
 
-          <h3>Key features</h3>
+          <h3>Key Features</h3>
           <ul>
-            <li><strong>Full GUI automation:</strong> screenshot, click, type, key presses, and scrolling.</li>
-            <li><strong>AMS sequences:</strong> run dozens of actions in a single optimized command.</li>
-            <li><strong>Model choice:</strong> instant local setup with Ollama, or bring your own API key.</li>
-            <li><strong>Safe by default:</strong> token-authenticated sessions and an emergency stop.</li>
+            <li><strong>AI-powered computer control:</strong> Screenshot, click, type, key commands, shell access.</li>
+            <li><strong>AMS support:</strong> Automated Movement String for repetitive tasks — run a whole sequence in one batch with no think-send-think delays.</li>
+            <li><strong>AI model selection:</strong> Easy Ollama setup at startup, or detailed API configuration (OpenRouter, OpenAI, Anthropic, Gemini, Custom).</li>
+            <li><strong>Token-authenticated sessions:</strong> Secure, temporary links that grant control only to those who have them.</li>
+            <li><strong>Emergency stop:</strong> Slam mouse into top-left corner to abort instantly.</li>
           </ul>
 
-          <h3>Getting started</h3>
+          <h3>Getting Started</h3>
           <ol>
-            <li>Run <code>./run.command</code> or <code>venv/bin/python agent.py</code>.</li>
-            <li>Your browser opens at <code>http://127.0.0.1:8765</code>.</li>
-            <li>Choose a model at startup: easy Ollama or a detailed API configuration.</li>
-            <li>Open the private link and start giving the agent tasks.</li>
+            <li>Run <code>./run.command</code> or <code>venv/bin/python agent.py</code> on the computer you want to control.</li>
+            <li>Your browser auto-opens at <code>http://127.0.0.1:8765</code>.</li>
+            <li>Choose a model at startup: <b>[1] Easy Ollama</b> (recommended) or <b>[2] Detailed API</b>.</li>
+            <li>Share the private link shown in the host window to control from any Chrome browser.</li>
           </ol>
 
-          <a class="btn btn-primary" href="https://port8080.dpdns.org/" target="_blank" rel="noopener">Open Computer Agent <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <div class="download-section">
+            <h3>Download & Install Computer Agent</h3>
+            <p>Follow these steps to get the agent running on your machine:</p>
+            <ol>
+              <li><b>Prerequisites:</b> macOS or Windows computer with Chrome browser.</li>
+              <li><b>Install:</b> Run <code>./run.command</code> (auto-installs Python venv, pyautogui, pillow, pyperclip).</li>
+              <li><b>Or manual:</b> Run <code>venv/bin/python agent.py</code>.</li>
+              <li><b>Browser opens:</code> at <code>http://127.0.0.1:8765</code>.</li>
+              <li><b>Choose AI:</b> At startup, select option [1] for Easy Ollama or [2] for Detailed API.</li>
+              <li><b>Share link:</code> The host window shows a private link. Share it with who you trust to control the computer.</li>
+            </ol>
+            <p><b>Viewer device:</b> Any Chrome browser. Open the private link to start controlling.</p>
+            <a class="btn btn-primary" href="https://port8080.dpdns.org/" target="_blank" rel="noopener">Open Computer Agent ▶</a>
+          </div>
         </div>
       </div>
     </section>
@@ -82,31 +87,15 @@
 
   <footer class="site-footer">
     <div class="footer-content">
-      <div class="footer-top">
-        <div class="footer-brand-col">
-          <a class="logo logo-white" href="index.html" aria-label="port8080 home">
-            <span class="logo-icon" aria-hidden="true"></span>
-            <span class="logo-text">port<span class="logo-number">8080</span></span>
-          </a>
-          <p>Professional software tools for remote desktop control and AI computer interaction.</p>
-        </div>
-        <div class="footer-nav">
-          <div class="footer-nav-col">
-            <h4>Tools</h4>
-            <a href="computer-agent.html">Computer Agent</a>
-            <a href="port8080.html">Remote Desktop</a>
-            <a href="ollama.html">Ollama Models</a>
-          </div>
-          <div class="footer-nav-col">
-            <h4>Resources</h4>
-            <a href="https://github.com/webdev99-cyber/port8080repo" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://ollama.ai" target="_blank" rel="noopener">Ollama</a>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 port8080</span>
-        <span>Built for the web &middot; Runs on Cloudflare</span>
+      <a class="logo logo-white" href="index.html" aria-label="port8080 home">
+        <span class="logo-icon" aria-hidden="true"></span>
+        <span class="logo-text">port<span class="logo-number">8080</span></span>
+      </a>
+      <p>Computer Agent — AI Computer Control</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="port8080.html">Remote Desktop</a>
+        <a href="ollama.html">Ollama Models</a>
       </div>
     </div>
   </footer>
