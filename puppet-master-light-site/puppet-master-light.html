@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#201631">
+  <meta name="description" content="Browse the web with Puppet Master AI beside you.">
+  <title>Puppet Master Light</title>
+  <link rel="manifest" href="./puppet-master-light.webmanifest">
+  <link rel="icon" href="./puppet-master-logo.png" type="image/png">
+  <link rel="stylesheet" href="./puppet-master-light.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./puppet-master-light.html"><img class="mark" src="./puppet-master-logo.png" alt=""><span>Puppet Master <small>LIGHT</small></span></a>
+    <span class="privacy"><span class="privacy-dot"></span> AI keys stay in this page. Browser traffic uses the Light proxy.</span>
+    <button id="installButton" class="quiet" hidden>Install app</button>
+    <button id="settingsButton" class="quiet" aria-expanded="false">AI settings</button>
+  </header>
+
+  <main class="workspace">
+    <section class="browser-pane" aria-label="Web browser">
+      <div class="browser-toolbar">
+        <button id="backButton" class="icon-button" title="Back" aria-label="Back" disabled>‹</button>
+        <button id="forwardButton" class="icon-button" title="Forward" aria-label="Forward" disabled>›</button>
+        <button id="reloadButton" class="icon-button" title="Reload" aria-label="Reload">↻</button>
+        <form id="addressForm" class="address-form">
+          <label class="sr-only" for="address">Search or enter address</label>
+          <span class="secure-mark" aria-hidden="true">⌕</span>
+          <input id="address" type="text" inputmode="url" placeholder="Search or enter a website address" autocomplete="url" spellcheck="false">
+          <button type="submit">Go</button>
+        </form>
+        <button id="homeButton" class="icon-button" title="Open DuckDuckGo" aria-label="Open DuckDuckGo">⌂</button>
+      </div>
+      <div class="browser-subbar"><span id="browserTitle">DuckDuckGo</span><span id="browserStatus" role="status">Connecting to the browser…</span></div>
+      <div class="browser-view">
+        <div id="browserPlaceholder" class="browser-placeholder"><img src="./puppet-master-logo.png" alt=""><h1>Opening your browser</h1><p id="proxyMessage">Connecting to Puppet Master Light’s browser service…</p></div>
+        <iframe id="browserFrame" title="Web browser" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write; fullscreen; autoplay" hidden></iframe>
+      </div>
+      <p class="privacy-note">Websites you visit and information you enter into them pass through the Puppet Master Light browser service.</p>
+    </section>
+
+    <aside class="assistant-sidebar" aria-label="Puppet Master AI sidebar">
+      <div class="assistant-head"><div><p class="eyebrow">YOUR ASSISTANT</p><h1>Puppet Master AI</h1></div><span id="providerBadge" class="provider-badge">Choose an AI</span></div>
+      <details id="settings" class="settings">
+        <summary>AI and browser settings</summary>
+        <label>AI service<select id="provider"><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="google">Google Gemini</option><option value="openrouter">OpenRouter</option><option value="ollama">Ollama (local)</option></select></label>
+        <label id="keyField">API key<input id="apiKey" type="password" autocomplete="off" placeholder="Paste your API key"></label>
+        <label id="baseField" hidden>Ollama address<input id="baseUrl" type="url" value="http://localhost:11434"></label>
+        <label>Model<input id="model" list="modelOptions" autocomplete="off" placeholder="Choose a model"><datalist id="modelOptions"></datalist></label>
+        <div class="settings-row"><button id="checkAI" class="secondary" type="button">Check connection</button><button id="saveSettings" type="button">Save</button></div>
+        <span id="settingsStatus" role="status" class="settings-status"></span>
+        <p id="providerHelp" class="help">API keys are stored in this browser page and sent directly to the selected AI provider.</p>
+      </details>
+      <div id="messages" class="messages" aria-live="polite"><div class="welcome"><img class="welcome-mark" src="./puppet-master-logo.png" alt=""><h2>What can I help with?</h2><p>Ask a question about this page, or tell me what to do on a website.</p><p class="help">Puppet Master can read the open page and click or type when you ask.</p></div></div>
+      <form id="chatForm" class="chat-form">
+        <label class="sr-only" for="prompt">Message Puppet Master</label>
+        <textarea id="prompt" rows="3" placeholder="Ask about this page or tell me what to do…" required></textarea>
+        <div class="prompt-row"><span id="agentStatus" role="status">Ready</span><button id="sendButton" type="submit">Send</button></div>
+      </form>
+      <p class="sidebar-foot">AI actions use the page currently open in the browser panel.</p>
+    </aside>
+  </main>
+  <script defer src="./puppet-master-light.js"></script>
+</body>
+</html>

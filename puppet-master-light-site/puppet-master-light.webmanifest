@@ -1,0 +1,15 @@
+{
+  "id": "./puppet-master-light.html",
+  "name": "Puppet Master Light",
+  "short_name": "Puppet Master",
+  "description": "DuckDuckGo search with a browser based AI assistant",
+  "start_url": "./puppet-master-light.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#130f1b",
+  "theme_color": "#201631",
+  "icons": [
+    { "src": "./puppet-master-light-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./puppet-master-light-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
