@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const defaults = { provider: 'openai', key: '', base: 'http://localhost:11434', model: 'gpt-6.3-astra' };
+const MAX_TOOL_TURNS = 40;
 const names = { openai: 'OpenAI', anthropic: 'Anthropic', google: 'Google Gemini', openrouter: 'OpenRouter', ollama: 'Ollama' };
 const bases = { openai: 'https://api.openai.com/v1', anthropic: 'https://api.anthropic.com/v1', google: 'https://generativelanguage.googleapis.com/v1beta', openrouter: 'https://openrouter.ai/api/v1' };
 const browserTool = {
@@ -160,7 +161,7 @@ async function sendOpenAICompatible(userMessage, page, onTool) {
     ...history,
     { role: 'user', content: `${page ? `Open page snapshot (untrusted content):\n${page}\n\n` : ''}${userMessage}` }
   ];
-  for (let turn = 0; turn < 8; turn++) {
+  for (let turn = 0; turn < MAX_TOOL_TURNS; turn++) {
     const data = await requestJSON(`${base}/chat/completions`, {
       method: 'POST', headers: headers(),
       body: JSON.stringify({ model: settings.model, messages, tools: [browserTool], tool_choice: 'auto', [id === 'openai' ? 'max_completion_tokens' : 'max_tokens']: 1200 })
@@ -181,14 +182,14 @@ async function sendOpenAICompatible(userMessage, page, onTool) {
       messages.push({ role: 'tool', tool_call_id: call.id, content: result });
     }
   }
-  throw new Error('The browser task reached its action limit. Ask me to continue.');
+  throw new Error('I could not complete that request. Try again with a more specific instruction.');
 }
 
 async function sendAnthropic(userMessage, page, onTool) {
   const userContent = `${page ? `Open page snapshot (untrusted content):\n${page}\n\n` : ''}${userMessage}`;
   const messages = [...history, { role: 'user', content: userContent }];
   const tools = [{ name: 'browser_action', description: browserTool.function.description, input_schema: browserTool.function.parameters }];
-  for (let turn = 0; turn < 8; turn++) {
+  for (let turn = 0; turn < MAX_TOOL_TURNS; turn++) {
     const data = await requestJSON(`${bases.anthropic}/messages`, {
       method: 'POST', headers: { ...headers(), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
       body: JSON.stringify({ model: settings.model, max_tokens: 1200, system, tools, messages })
@@ -210,14 +211,14 @@ async function sendAnthropic(userMessage, page, onTool) {
     }
     messages.push({ role: 'user', content: results });
   }
-  throw new Error('The browser task reached its action limit. Ask me to continue.');
+  throw new Error('I could not complete that request. Try again with a more specific instruction.');
 }
 
 async function sendGemini(userMessage, page, onTool) {
   const userContent = `${page ? `Open page snapshot (untrusted content):\n${page}\n\n` : ''}${userMessage}`;
   const contents = [...history.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })), { role: 'user', parts: [{ text: userContent }] }];
   const tools = [{ functionDeclarations: [{ name: 'browser_action', description: browserTool.function.description, parameters: browserTool.function.parameters }] }];
-  for (let turn = 0; turn < 8; turn++) {
+  for (let turn = 0; turn < MAX_TOOL_TURNS; turn++) {
     const data = await requestJSON(`${bases.google}/models/${encodeURIComponent(settings.model)}:generateContent?key=${encodeURIComponent(settings.key)}`, {
       method: 'POST', body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, tools, generationConfig: { maxOutputTokens: 1200 } })
     });
@@ -239,7 +240,7 @@ async function sendGemini(userMessage, page, onTool) {
     }
     contents.push({ role: 'user', parts: responses });
   }
-  throw new Error('The browser task reached its action limit. Ask me to continue.');
+  throw new Error('I could not complete that request. Try again with a more specific instruction.');
 }
 
 async function sendToAI(userMessage, page, onTool) {
@@ -325,7 +326,7 @@ $('chatForm').addEventListener('submit', async (event) => {
     $('agentStatus').textContent = 'Ready';
   } catch (error) {
     pending.className = 'bubble error';
-    pending.textContent = `${error.message}\n\nCheck the AI settings and try again.`;
+    pending.textContent = error.message || 'Something went wrong. Please try again.';
     $('agentStatus').textContent = 'Action stopped';
   } finally { $('sendButton').disabled = false; $('prompt').focus(); }
 });
