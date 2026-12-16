@@ -32,10 +32,13 @@
         </form>
         <button id="homeButton" class="icon-button" title="Open DuckDuckGo" aria-label="Open DuckDuckGo">⌂</button>
       </div>
+      <div class="tab-strip" role="tablist" aria-label="Browser tabs">
+        <div id="browserTabs" class="browser-tabs"></div>
+        <button id="newTabButton" class="new-tab-button" type="button" aria-label="New tab" title="New tab" disabled>+</button>
+      </div>
       <div class="browser-subbar"><span id="browserTitle">DuckDuckGo</span><span id="browserStatus" role="status">Connecting to the browser…</span></div>
-      <div class="browser-view">
+      <div id="browserView" class="browser-view">
         <div id="browserPlaceholder" class="browser-placeholder"><img src="./puppet-master-logo.png" alt=""><h1>Opening your browser</h1><p id="proxyMessage">Connecting to Puppet Master Light’s browser service…</p></div>
-        <iframe id="browserFrame" title="Web browser" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write; fullscreen; autoplay" hidden></iframe>
       </div>
       <p class="privacy-note">Websites you visit and information you enter into them pass through the Puppet Master Light browser service.</p>
     </section>

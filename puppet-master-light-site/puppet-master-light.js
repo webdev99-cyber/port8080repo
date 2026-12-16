@@ -26,7 +26,10 @@ try { settings = { ...settings, ...JSON.parse(localStorage.getItem('puppet-maste
 let history = [];
 let installEvent;
 let proxyOrigin = '';
-let proxyReady = false;
+let browserTabs = [];
+let activeBrowserTabId = null;
+let browserTabSequence = 0;
+let taskBrowserTabId = null;
 let requestCounter = 0;
 const pendingBrowserCalls = new Map();
 
@@ -68,32 +71,122 @@ function headers() {
   if (settings.provider === 'google') return { 'x-goog-api-key': settings.key };
   return settings.key ? { authorization: `Bearer ${settings.key}` } : {};
 }
-function browserStatus(text, connected = proxyReady) {
+function activeBrowserTab() {
+  return browserTabs.find((tab) => tab.id === activeBrowserTabId) || null;
+}
+function browserStatus(text, connected = activeBrowserTab()?.ready, tabId = activeBrowserTabId) {
+  const tab = browserTabs.find((item) => item.id === tabId);
+  if (tab) {
+    tab.status = text;
+    if (connected === false) tab.ready = false;
+    if (connected === true) tab.ready = true;
+  }
+  if (tabId !== activeBrowserTabId) return;
   $('browserStatus').textContent = text;
-  $('browserStatus').classList.toggle('connected', connected);
+  $('browserStatus').classList.toggle('connected', Boolean(connected));
   $('proxyMessage').textContent = text;
+  $('browserPlaceholder').hidden = Boolean(connected);
+}
+function renderBrowserTabs() {
+  const list = $('browserTabs');
+  list.replaceChildren();
+  for (const tab of browserTabs) {
+    const item = document.createElement('div');
+    item.className = `tab-item${tab.id === activeBrowserTabId ? ' active' : ''}`;
+    const select = document.createElement('button');
+    select.className = 'browser-tab';
+    select.type = 'button';
+    select.setAttribute('role', 'tab');
+    select.setAttribute('aria-selected', String(tab.id === activeBrowserTabId));
+    select.title = tab.title || 'New tab';
+    select.textContent = tab.title || 'New tab';
+    select.addEventListener('click', () => setActiveBrowserTab(tab.id));
+    item.append(select);
+    if (browserTabs.length > 1) {
+      const close = document.createElement('button');
+      close.className = 'close-tab';
+      close.type = 'button';
+      close.setAttribute('aria-label', `Close ${tab.title || 'tab'}`);
+      close.title = 'Close tab';
+      close.textContent = '×';
+      close.addEventListener('click', (event) => { event.stopPropagation(); closeBrowserTab(tab.id); });
+      item.append(close);
+    }
+    list.append(item);
+  }
+}
+function setActiveBrowserTab(tabId) {
+  const tab = browserTabs.find((item) => item.id === tabId);
+  if (!tab) return;
+  activeBrowserTabId = tabId;
+  for (const item of browserTabs) item.frame.hidden = item.id !== tabId;
+  $('browserTitle').textContent = tab.title || 'New tab';
+  $('address').value = tab.url || '';
+  $('backButton').disabled = !tab.canGoBack;
+  $('forwardButton').disabled = !tab.canGoForward;
+  browserStatus(tab.status || (tab.ready ? 'Ready' : 'Connecting to the browser service…'), tab.ready);
+  renderBrowserTabs();
+}
+function closeBrowserTab(tabId) {
+  const index = browserTabs.findIndex((tab) => tab.id === tabId);
+  if (index < 0) return;
+  if (browserTabs.length === 1) {
+    const tab = browserTabs[0];
+    tab.title = 'New tab';
+    tab.url = '';
+    tab.frame.remove();
+    browserTabs = [];
+    activeBrowserTabId = null;
+    createBrowserTab();
+    return;
+  }
+  const [tab] = browserTabs.splice(index, 1);
+  tab.frame.remove();
+  if (activeBrowserTabId === tabId) setActiveBrowserTab(browserTabs[Math.max(0, index - 1)].id);
+  else renderBrowserTabs();
+}
+function createBrowserTab() {
+  if (!proxyOrigin) return null;
+  const id = `tab-${++browserTabSequence}`;
+  const frame = document.createElement('iframe');
+  frame.title = 'Web page';
+  frame.referrerPolicy = 'no-referrer';
+  frame.allow = 'clipboard-read; clipboard-write; fullscreen; autoplay';
+  frame.hidden = true;
+  const tab = { id, title: 'New tab', url: '', status: 'Connecting to the browser service…', ready: false, canGoBack: false, canGoForward: false, frame };
+  browserTabs.push(tab);
+  $('browserView').append(frame);
+  setActiveBrowserTab(id);
+  frame.src = `${proxyOrigin}/embedded.html?parentOrigin=${encodeURIComponent(location.origin)}`;
+  window.setTimeout(() => {
+    if (!tab.ready && browserTabs.includes(tab)) browserStatus('This tab is taking a while to connect. You can keep using other tabs.', false, id);
+  }, 15000);
+  return tab;
 }
 function handleProxyMessage(event) {
-  const frame = $('browserFrame');
-  if (!proxyOrigin || event.origin !== proxyOrigin || event.source !== frame.contentWindow) return;
+  const tab = browserTabs.find((item) => item.frame.contentWindow === event.source);
+  if (!proxyOrigin || event.origin !== proxyOrigin || !tab) return;
   const data = event.data || {};
   if (data.channel !== 'puppet-master-browser') return;
   if (data.type === 'ready') {
-    proxyReady = true;
-    $('browserFrame').hidden = false;
-    $('browserPlaceholder').hidden = true;
-    browserStatus('Browser connected', true);
+    browserStatus('Browser connected', true, tab.id);
     return;
   }
   if (data.type === 'navigation') {
-    $('address').value = data.url || '';
-    $('browserTitle').textContent = data.title || new URL(data.url || location.href).hostname;
-    browserStatus('Ready', true);
-    $('backButton').disabled = false;
+    tab.url = data.url || tab.url;
+    tab.title = data.title || (data.url ? new URL(data.url).hostname : 'New tab');
+    tab.canGoBack = Boolean(data.url);
+    browserStatus('Ready', true, tab.id);
+    renderBrowserTabs();
+    if (tab.id === activeBrowserTabId) {
+      $('address').value = tab.url;
+      $('browserTitle').textContent = tab.title;
+      $('backButton').disabled = !tab.canGoBack;
+    }
     return;
   }
   if (data.type === 'error') {
-    browserStatus(data.error || 'Browser service error', false);
+    browserStatus(data.error || 'Browser service error', false, tab.id);
     return;
   }
   if (data.type === 'result' && pendingBrowserCalls.has(data.requestId)) {
@@ -114,21 +207,18 @@ async function connectBrowser() {
     const parsed = new URL(rawOrigin);
     if (parsed.protocol !== 'https:' && parsed.hostname !== 'localhost' && parsed.hostname !== '127.0.0.1') throw new Error('The browser service must use a secure HTTPS address.');
     proxyOrigin = parsed.origin;
+    $('newTabButton').disabled = false;
     window.addEventListener('message', handleProxyMessage);
-    const frame = $('browserFrame');
-    frame.src = `${proxyOrigin}/embedded.html?parentOrigin=${encodeURIComponent(location.origin)}`;
-    browserStatus('Connecting to the browser service…', false);
-    setTimeout(() => {
-      if (!proxyReady) browserStatus('Browser service did not respond. Try reloading this page.', false);
-    }, 12000);
+    createBrowserTab();
   } catch (error) {
-    $('browserFrame').hidden = true;
+    for (const tab of browserTabs) tab.frame.hidden = true;
     $('browserPlaceholder').hidden = false;
     browserStatus(error.message || 'Browser service is not available.', false);
   }
 }
-function browserCommand(action, args = {}) {
-  if (!proxyReady) return Promise.reject(new Error('The browser service is not connected.'));
+function browserCommand(action, args = {}, tabId = taskBrowserTabId || activeBrowserTabId) {
+  const tab = browserTabs.find((item) => item.id === tabId);
+  if (!tab?.ready) return Promise.reject(new Error('This browser tab is not connected yet.'));
   const requestId = `pm-${++requestCounter}`;
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
@@ -136,7 +226,7 @@ function browserCommand(action, args = {}) {
       reject(new Error('The page did not respond. It may still be loading.'));
     }, 15000);
     pendingBrowserCalls.set(requestId, { resolve, reject, timer });
-    $('browserFrame').contentWindow.postMessage({ channel: 'puppet-master-browser', requestId, action, args }, proxyOrigin);
+    tab.frame.contentWindow.postMessage({ channel: 'puppet-master-browser', requestId, action, args }, proxyOrigin);
   });
 }
 async function browserToolCall(args) {
@@ -146,7 +236,8 @@ async function browserToolCall(args) {
     $('agentStatus').textContent = line;
   } else if (args.action === 'snapshot') $('agentStatus').textContent = 'Reading the open page…';
   else if (args.action === 'navigate') $('agentStatus').textContent = 'Opening a website…';
-  const result = await browserCommand(args.action, args);
+  const tabId = taskBrowserTabId || activeBrowserTabId;
+  const result = await browserCommand(args.action, args, tabId);
   if (args.action === 'snapshot') return JSON.stringify(result);
   return JSON.stringify(result || { ok: true });
 }
@@ -302,10 +393,18 @@ $('addressForm').addEventListener('submit', async (event) => {
     await browserCommand('navigate', { url: address });
   } catch (error) { browserStatus(error.message, false); }
 });
+$('newTabButton').addEventListener('click', () => createBrowserTab());
 $('backButton').addEventListener('click', () => browserCommand('back').catch(error => browserStatus(error.message, false)));
 $('forwardButton').addEventListener('click', () => browserCommand('forward').catch(error => browserStatus(error.message, false)));
 $('reloadButton').addEventListener('click', () => browserCommand('reload').catch(error => browserStatus(error.message, false)));
 $('homeButton').addEventListener('click', () => browserCommand('navigate', { url: 'https://duckduckgo.com' }).catch(error => browserStatus(error.message, false)));
+document.addEventListener('keydown', (event) => {
+  if (!(event.metaKey || event.ctrlKey)) return;
+  const key = event.key.toLowerCase();
+  if (key === 't') { event.preventDefault(); createBrowserTab(); }
+  else if (key === 'w') { event.preventDefault(); closeBrowserTab(activeBrowserTabId); }
+  else if (key === 'l') { event.preventDefault(); $('address').focus(); $('address').select(); }
+});
 
 $('chatForm').addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -314,12 +413,14 @@ $('chatForm').addEventListener('submit', async (event) => {
   if (!prompt) return;
   if (settings.provider !== 'ollama' && !settings.key) { $('settings').open = true; $('settingsStatus').textContent = 'Add your API key to start chatting.'; return; }
   if (!settings.model) { $('settings').open = true; $('settingsStatus').textContent = 'Enter a model name.'; return; }
-  if (!proxyReady) { message('error', 'The browser service is not connected yet. I can still answer general questions, but I can’t inspect or control a website.'); }
+  const selectedTab = activeBrowserTab();
+  if (!selectedTab?.ready) { message('error', 'The selected browser tab is still connecting. I can still answer general questions, but cannot inspect or control that page yet.'); }
   message('user', prompt); $('prompt').value = ''; $('sendButton').disabled = true;
   const pending = message('assistant', 'Thinking…');
   $('agentStatus').textContent = 'Working…';
+  taskBrowserTabId = selectedTab?.id || null;
   try {
-    const snapshot = proxyReady ? await browserCommand('snapshot') : null;
+    const snapshot = selectedTab?.ready ? await browserCommand('snapshot', {}, selectedTab.id) : null;
     const context = snapshot ? JSON.stringify(snapshot) : '';
     const answer = await sendToAI(prompt, context, (action) => { pending.textContent = `Using the browser…\n${action.slice(0, 400)}`; });
     pending.textContent = answer || 'The AI returned an empty response.';
@@ -328,7 +429,7 @@ $('chatForm').addEventListener('submit', async (event) => {
     pending.className = 'bubble error';
     pending.textContent = error.message || 'Something went wrong. Please try again.';
     $('agentStatus').textContent = 'Action stopped';
-  } finally { $('sendButton').disabled = false; $('prompt').focus(); }
+  } finally { taskBrowserTabId = null; $('sendButton').disabled = false; $('prompt').focus(); }
 });
 
 window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); installEvent = event; $('installButton').hidden = false; });
