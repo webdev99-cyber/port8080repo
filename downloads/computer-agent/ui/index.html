@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="computer-agent-build" content="__COMPUTER_AGENT_BUILD__">
-  <title>Computer Agent</title>
+  <title>Puppet Master</title>
   <link rel="stylesheet" href="style.css?v=2.6">
 </head>
 <body>
   <header id="appHeader" hidden>
     <button id="hist" title="Conversations" aria-label="Conversations">☰</button>
-    <strong id="title">Computer Agent</strong>
+    <strong id="title">Puppet Master</strong>
     <span class="grow"></span>
     <button id="newChat" title="New chat" aria-label="New chat">+</button>
     <button id="themeBtn" aria-label="Change theme">◐</button>
@@ -18,18 +18,18 @@
   </header>
 
   <main id="bootView">
-    <section class="setup-shell boot-shell"><div class="setup-brand"><span class="brand-mark">✳</span><span>COMPUTER AGENT</span></div><h1 id="bootTitle">Opening your app</h1><p id="bootMessage" class="setup-lead">Getting things ready…</p><section id="bootDeveloperLogWrap" class="boot-developer-log-wrap" hidden><div class="boot-log-heading"><strong>Startup log</strong><span>Developer beta</span></div><pre id="bootDeveloperLog" class="boot-developer-log">Connecting to the local startup log…</pre><button id="bootCopyLogs" class="sec" type="button">Copy log</button></section><div id="bootSpinner" class="boot-spinner" aria-label="Loading"></div><button id="bootRetry" type="button" hidden onclick="location.reload()">Try again</button></section>
+    <section class="setup-shell boot-shell"><div class="setup-brand"><img class="brand-mark" src="puppet-master-logo.png" alt=""><span>PUPPET MASTER</span></div><h1 id="bootTitle">Opening your app</h1><p id="bootMessage" class="setup-lead">Getting things ready…</p><section id="bootDeveloperLogWrap" class="boot-developer-log-wrap" hidden><div class="boot-log-heading"><strong>Startup log</strong><span>Developer beta</span></div><pre id="bootDeveloperLog" class="boot-developer-log">Connecting to the local startup log…</pre><button id="bootCopyLogs" class="sec" type="button">Copy log</button></section><div id="bootSpinner" class="boot-spinner" aria-label="Loading"></div><button id="bootRetry" type="button" hidden onclick="location.reload()">Try again</button></section>
   </main>
 
   <main id="setupView" hidden>
     <section class="setup-shell" aria-labelledby="setupTitle">
-      <div class="setup-brand"><span class="brand-mark">✳</span><span>COMPUTER AGENT</span><span class="setup-step">QUICK SETUP</span></div>
+      <div class="setup-brand"><img class="brand-mark" src="puppet-master-logo.png" alt=""><span>PUPPET MASTER</span><span class="setup-step">QUICK SETUP</span></div>
       <h1 id="setupTitle">Let's get your assistant ready</h1>
       <p id="setupLead" class="setup-lead">Choose how you'd like to get started.</p>
 
       <div id="setupOptions" class="setup-options" role="group" aria-label="Choose your AI">
         <button class="setup-option" type="button" data-mode="ollama" aria-pressed="false">
-          <span class="option-icon">◉</span><span class="option-copy"><strong>Use Ollama</strong><small>Runs on this computer. Computer Agent installs it and gets the AI ready for you. One-time download, about 2 GB.</small></span><span class="option-check">✓</span>
+          <span class="option-icon">◉</span><span class="option-copy"><strong>Use Ollama</strong><small>Runs on this computer. Puppet Master installs it and gets the AI ready for you. One-time download, about 2 GB.</small></span><span class="option-check">✓</span>
         </button>
         <button class="setup-option" type="button" data-mode="api" aria-pressed="false">
           <span class="option-icon">⌘</span><span class="option-copy"><strong>I already have an AI key</strong><small>Connect ChatGPT, Claude, Gemini, OpenRouter, or another service.</small></span><span class="option-check">✓</span>
@@ -94,7 +94,7 @@
     <button id="back">Back to chat</button>
   </main>
   <main id="devLogsView" hidden>
-    <h2>Developer logs</h2><p class="mut">Recent Computer Agent startup and application messages.</p>
+    <h2>Developer logs</h2><p class="mut">Recent Puppet Master startup and application messages.</p>
     <div class="row"><button id="refreshLogs" type="button">Refresh</button><button id="copyLogs" class="sec" type="button">Copy logs</button><button id="closeLogs" class="sec" type="button">Back to chat</button></div>
     <p id="logStatus" class="mut" role="status" aria-live="polite"></p><pre id="developerLogs" class="developer-logs">Loading logs…</pre>
   </main>
@@ -122,7 +122,7 @@
       const boot = document.getElementById('bootView');
       if (!boot || boot.hidden) return;
       document.getElementById('bootTitle').textContent = 'The app is taking longer than expected';
-      document.getElementById('bootMessage').textContent = 'Try again. If it still does not open, close this tab and start Computer Agent again.';
+      document.getElementById('bootMessage').textContent = 'Try again. If it still does not open, close this tab and start Puppet Master again.';
       document.getElementById('bootSpinner').hidden = true;
       document.getElementById('bootRetry').hidden = false;
     }, 20000);

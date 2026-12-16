@@ -4,14 +4,14 @@ cd "$(dirname "$0")"
 LOG="$HOME/.computer-agent/launch.log"
 mkdir -p "$(dirname "$LOG")"
 friendly_error() {
-  /usr/bin/osascript -e 'display alert "Computer Agent could not start" message "Check your internet connection. If macOS asked to install Python, approve the installer and try again." as critical buttons {"OK"}' >/dev/null 2>&1 || true
+  /usr/bin/osascript -e 'display alert "Puppet Master could not start" message "Check your internet connection. If macOS asked to install Python, approve the installer and try again." as critical buttons {"OK"}' >/dev/null 2>&1 || true
   exit 1
 }
 PYTHON_BIN="$(command -v python3 || true)"
 if [ -z "$PYTHON_BIN" ] || ! "$PYTHON_BIN" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' >/dev/null 2>&1; then
   PKG="$HOME/.computer-agent/python-3.13.16-macos11.pkg"
   mkdir -p "$(dirname "$PKG")"
-  /usr/bin/osascript -e 'display notification "Downloading the helper it needs. macOS will ask you to approve its installation." with title "Computer Agent"' >/dev/null 2>&1 || true
+  /usr/bin/osascript -e 'display notification "Downloading the helper it needs. macOS will ask you to approve its installation." with title "Puppet Master"' >/dev/null 2>&1 || true
   /usr/bin/curl -fL --retry 2 "https://www.python.org/ftp/python/3.13.16/python-3.13.16-macos11.pkg" -o "$PKG" >>"$LOG" 2>&1 || friendly_error
   /usr/sbin/pkgutil --check-signature "$PKG" | /usr/bin/grep -q 'Python Software Foundation' || friendly_error
   /usr/bin/osascript - "$PKG" <<'APPLESCRIPT' || friendly_error

@@ -15,7 +15,7 @@ try {
     $url = "https://www.python.org/ftp/python/$version/$installerName"
     $installer = Join-Path $env:TEMP "computer-agent-python-$version-$arch.exe"
     $installDir = Join-Path $env:LOCALAPPDATA 'Programs\ComputerAgent\Python313'
-    [System.Windows.MessageBox]::Show('Computer Agent is downloading Python, a helper it needs to run. This is a one-time setup.', 'Computer Agent') | Out-Null
+    [System.Windows.MessageBox]::Show('Puppet Master is downloading Python, a helper it needs to run. This is a one-time setup.', 'Puppet Master') | Out-Null
     Invoke-WebRequest -Uri $url -OutFile $installer
 
     $signature = Get-AuthenticodeSignature -FilePath $installer
@@ -34,6 +34,6 @@ try {
     exit 0
 }
 catch {
-    [System.Windows.MessageBox]::Show('Computer Agent could not install Python. Check your internet connection and try again.', 'Computer Agent') | Out-Null
+    [System.Windows.MessageBox]::Show('Puppet Master could not install Python. Check your internet connection and try again.', 'Puppet Master') | Out-Null
     exit 1
 }

@@ -1,16 +1,16 @@
 # Port8080 website
 
-This is the static website source for [port8080.dpdns.org](https://port8080.dpdns.org/). Cloudflare Worker `port8080repo` serves these files from the `main` branch of this repository. Site edits become available after the Worker’s short cache expires; no GitHub Pages project or build step is needed.
+This is the website source for [port8080.dpdns.org](https://port8080.dpdns.org/). Cloudflare Worker `port8080repo` serves the portal files from the `main` branch of this repository. Site edits become available after the Worker’s short cache expires; no GitHub Pages project or build step is needed. The portal links to [Puppet Master Light](https://puppet-master-light-site.onrender.com/), a browser-based app with an embedded web browser and an AI sidebar.
 
 ## Downloads
 
-The page reads the latest public GitHub Release and enables each download button only when its matching package is attached:
+The page provides platform-aware Puppet Master packages and reads the latest public GitHub Release to enable Remote Desktop download buttons when matching assets are attached:
 
 - `Port8080-macOS-arm64.dmg` (Apple silicon)
 - `Port8080-macOS-x64.dmg` (Intel)
 - `Port8080-Windows-x64.zip`
 
-Until those release assets exist, the buttons stay disabled. The site does not make up download links or include installers in the repository.
+Puppet Master packages are stored in `downloads/`, including Chromebook Linux builds and developer builds with GUI logs. Remote Desktop buttons stay disabled until their release assets exist.
 
 ## Cloudflare Worker
 

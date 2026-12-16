@@ -31,10 +31,10 @@ if errorlevel 1 goto install_dependencies
 if errorlevel 1 goto install_dependencies
 goto dependencies_ready
 :install_dependencies
-echo [setup] Installing and verifying Computer Agent dependencies.>>"%LOG%"
+echo [setup] Installing and verifying Puppet Master dependencies.>>"%LOG%"
 .venv\Scripts\python.exe -m pip install --disable-pip-version-check -r requirements.txt >>"%LOG%" 2>&1
 if errorlevel 1 goto setup_failed
-.venv\Scripts\python.exe -c "import pyautogui, PIL, pyperclip; print('Computer Agent dependencies imported successfully')" >>"%LOG%" 2>&1
+.venv\Scripts\python.exe -c "import pyautogui, PIL, pyperclip; print('Puppet Master dependencies imported successfully')" >>"%LOG%" 2>&1
 if errorlevel 1 goto dependencies_failed
 .venv\Scripts\python.exe -m pip check >>"%LOG%" 2>&1
 if errorlevel 1 goto dependencies_failed
@@ -49,15 +49,15 @@ goto server_failed
 start "" http://127.0.0.1:%PORT%/
 exit /b 0
 :setup_failed
-powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Computer Agent could not install its required components. Check your internet connection and the startup log in your .computer-agent folder, then try again.','Computer Agent')" >nul 2>&1
+powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Puppet Master could not install its required components. Check your internet connection and the startup log in your .computer-agent folder, then try again.','Puppet Master')" >nul 2>&1
 exit /b 1
 :dependencies_failed
 echo [setup] Required Python modules failed their import or dependency check.>>"%LOG%"
-powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Computer Agent is missing a required Python component. Setup stopped before opening chat. Check the startup log in your .computer-agent folder.','Computer Agent')" >nul 2>&1
+powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Puppet Master is missing a required Python component. Setup stopped before opening chat. Check the startup log in your .computer-agent folder.','Puppet Master')" >nul 2>&1
 exit /b 1
 :server_failed
-powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Computer Agent did not start. Close any other Computer Agent windows and try again. Startup details are in your .computer-agent folder.','Computer Agent')" >nul 2>&1
+powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Puppet Master did not start. Close any other Puppet Master windows and try again. Startup details are in your .computer-agent folder.','Puppet Master')" >nul 2>&1
 exit /b 1
 :port_conflict
-powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Computer Agent could not find an open local port between 8080 and 8090. Close another local app and try again.','Computer Agent')" >nul 2>&1
+powershell -NoProfile -Command "Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('Puppet Master could not find an open local port between 8080 and 8090. Close another local app and try again.','Puppet Master')" >nul 2>&1
 exit /b 1

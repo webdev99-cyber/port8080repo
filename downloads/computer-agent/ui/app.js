@@ -43,7 +43,7 @@ const RISKY = ['run_command', 'write_file'];
 
 const approve = (name, input) => new Promise((res) => {
   const labels = { run_command: 'run a computer command', write_file: 'save changes to a file', read_file: 'read a file', click: 'click on the screen', type: 'type on the screen', key: 'press a key', scroll: 'scroll the screen' };
-  $('confirmText').textContent = `Computer Agent wants to ${labels[name] || 'use a computer tool'}. Allow this?`;
+  $('confirmText').textContent = `Puppet Master wants to ${labels[name] || 'use a computer tool'}. Allow this?`;
   $('confirmDetails').textContent = `${name} ${JSON.stringify(input, null, 2)}`;
   $('confirmBox').querySelector('details').open = false;
   $('confirmBox').showModal();
@@ -185,7 +185,7 @@ function setupChoose(mode) {
   if (mode === 'ollama') {
     $('setupOptions').hidden = true;
     $('setupTitle').textContent = 'Getting your AI ready';
-    $('setupLead').textContent = 'Computer Agent is setting up Ollama and a local AI model. You can leave this window open; it will continue on its own.';
+    $('setupLead').textContent = 'Puppet Master is setting up Ollama and a local AI model. You can leave this window open; it will continue on its own.';
     $('ollamaMessage').textContent = 'Getting Ollama ready…'; $('ollamaProgress').value = 0;
     $('ollamaRetry').hidden = true; $('useApiInstead').hidden = true;
     runOllamaSetup();
@@ -225,7 +225,7 @@ async function runOllamaSetup() {
   $('setupConfig').hidden = false; $('setupOptions').hidden = true; $('apiProviderFields').hidden = true; $('ollamaFields').hidden = false;
   $('apiConnectRow').hidden = true; $('setupFooter').hidden = true; $('setupModelWrap').hidden = true;
   $('setupTitle').textContent = 'Getting your AI ready';
-  $('setupLead').textContent = 'Computer Agent will install Ollama and prepare a local AI model. It will open chat when everything is ready.';
+  $('setupLead').textContent = 'Puppet Master will install Ollama and prepare a local AI model. It will open chat when everything is ready.';
   $('ollamaMessage').textContent = 'Getting Ollama ready…'; $('ollamaProgress').hidden = false; $('ollamaProgress').value = 0;
   $('ollamaRetry').hidden = true; $('useApiInstead').hidden = true;
   try {
@@ -370,12 +370,12 @@ $('stop').onclick = () => { stopped = true; };
   } catch (e) {
     if (developerBuild) {
       $('bootTitle').textContent = 'Could not finish opening';
-      $('bootMessage').textContent = `${e.name === 'AbortError' ? 'A local startup check timed out.' : 'Computer Agent could not finish opening.'} Review the log and try again.`;
+      $('bootMessage').textContent = `${e.name === 'AbortError' ? 'A local startup check timed out.' : 'Puppet Master could not finish opening.'} Review the log and try again.`;
       $('bootSpinner').hidden = true; $('bootRetry').hidden = false;
       startBootLog();
     } else {
       showView('setup');
-      $('setupStatus').textContent = e.name === 'AbortError' ? 'A local startup check timed out. Close and reopen the app to try again.' : 'Computer Agent could not finish opening. Close and reopen the app to try again.';
+      $('setupStatus').textContent = e.name === 'AbortError' ? 'A local startup check timed out. Close and reopen the app to try again.' : 'Puppet Master could not finish opening. Close and reopen the app to try again.';
     }
   }
 })();

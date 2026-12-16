@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Computer Agent: AI can see and control this computer.
+"""Puppet Master: AI can see and control this computer.
 Run the platform launcher in this folder, then complete setup in the browser.
 """
 
@@ -32,7 +32,7 @@ STORE = Path.home() / '.computer-agent' / 'store.json'
 TOKEN = secrets.token_hex(16)
 K = {'k': 1.0}
 KEYS = {'cmd': 'command', 'meta': 'command', 'super': 'win', 'return': 'enter', 'esc': 'escape', 'del': 'delete', 'ctrl': 'ctrl'}
-TYPES = {'index.html': 'text/html', 'app.js': 'text/javascript', 'providers.js': 'text/javascript', 'style.css': 'text/css'}
+TYPES = {'index.html': 'text/html', 'app.js': 'text/javascript', 'providers.js': 'text/javascript', 'style.css': 'text/css', 'puppet-master-logo.png': 'image/png'}
 GUI_TOOLS = {'screenshot', 'click', 'type', 'key', 'scroll'}
 OLLAMA_STATE = {'phase': 'idle', 'message': '', 'progress': 0, 'models': [], 'model': '', 'error': ''}
 OLLAMA_LOCK = threading.Lock()
@@ -92,7 +92,7 @@ def _preferred_ollama_model(models):
 
 def _download_ollama_file(url, dest, label):
     dest.parent.mkdir(parents=True, exist_ok=True)
-    req = Request(url, headers={'User-Agent': 'Computer-Agent/2.1'})
+    req = Request(url, headers={'User-Agent': 'Puppet-Master/2.1'})
     with urlopen(req, timeout=60) as response, dest.open('wb') as out:
         total = int(response.headers.get('content-length') or 0); done = 0
         while True:

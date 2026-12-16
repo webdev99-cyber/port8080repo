@@ -17,7 +17,7 @@
   --accent-2: #d8b4fe;
   --accent-ink: #180e2a;
   /* Per-tool accent colors */
-  --agent-accent: #a78bfa;      /* Computer Agent - violet */
+  --agent-accent: #a78bfa;      /* Puppet Master - violet */
   --agent-accent-2: #d8b4fe;
   --agent-accent-ink: #180e2a;
 

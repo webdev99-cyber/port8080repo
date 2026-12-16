@@ -5,9 +5,9 @@ LOG="$HOME/.computer-agent/launch.log"
 mkdir -p "$(dirname "$LOG")"
 friendly_error() {
   if command -v zenity >/dev/null 2>&1; then
-    zenity --error --title="Computer Agent" --text="Computer Agent could not finish setting itself up. Check your internet connection and approve any setup prompt." >/dev/null 2>&1 || true
+    zenity --error --title="Puppet Master" --text="Puppet Master could not finish setting itself up. Check your internet connection and approve any setup prompt." >/dev/null 2>&1 || true
   elif command -v notify-send >/dev/null 2>&1; then
-    notify-send "Computer Agent" "Could not finish setting itself up. Check your internet connection and try again." >/dev/null 2>&1 || true
+    notify-send "Puppet Master" "Could not finish setting itself up. Check your internet connection and try again." >/dev/null 2>&1 || true
   fi
   exit 1
 }

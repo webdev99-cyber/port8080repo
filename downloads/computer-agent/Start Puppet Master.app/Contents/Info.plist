@@ -4,7 +4,8 @@
 <dict>
   <key>CFBundleExecutable</key><string>launch</string>
   <key>CFBundleIdentifier</key><string>org.port8080.computer-agent</string>
-  <key>CFBundleName</key><string>Computer Agent</string>
+  <key>CFBundleName</key><string>Puppet Master</string>
+  <key>CFBundleIconFile</key><string>PuppetMaster</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>LSUIElement</key><false/>
 </dict>
