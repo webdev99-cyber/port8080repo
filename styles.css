@@ -1,5 +1,5 @@
 /* =========================================================
-   port8080 — Software Tools Portal
+   Puppet Show — Software Tools
    Design system
    ========================================================= */
 
@@ -21,7 +21,7 @@
   --agent-accent-2: #d8b4fe;
   --agent-accent-ink: #180e2a;
 
-  --desktop-accent: #e879f9;    /* port8080 Remote Desktop - orchid */
+  --desktop-accent: #e879f9;    /* Ventriloquist - orchid */
   --desktop-accent-2: #c084fc;
   --desktop-accent-ink: #21102b;
 
@@ -116,26 +116,17 @@ a {
 
 .logo-icon {
   position: relative;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(145deg, var(--accent), #c4b5fd);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 6px 18px -6px rgba(167, 139, 250, 0.7);
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  flex: 0 0 42px;
+  filter: drop-shadow(0 5px 12px rgba(167, 139, 250, 0.25));
 }
 
-.logo-icon::before {
-  content: "";
-  width: 11px;
-  height: 11px;
-  border-radius: 3px;
-  background: var(--accent-ink);
-  box-shadow: 0 0 0 2px rgba(16, 23, 4, 0.15) inset;
-}
+.logo-icon::before { content: none; }
 
 .logo-number {
-  color: var(--accent);
+  color: #d9b8e8;
 }
 
 .main-nav {

@@ -25,7 +25,7 @@
       const repo = typeof config.repository === 'string' ? config.repository.trim() : '';
       if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return;
 
-      releaseNote.textContent = 'Checking the latest Port8080 release…';
+      releaseNote.textContent = 'Checking the latest Ventriloquist release…';
       const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
         headers: { Accept: 'application/vnd.github+json' },
       });
