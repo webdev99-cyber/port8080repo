@@ -843,6 +843,13 @@ a {
   letter-spacing: 0.02em;
 }
 
+.footer-credit {
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+}
+
 .logo-white .logo-number {
   color: var(--accent);
 }
