@@ -1,6 +1,6 @@
 # Puppet Show website
 
-This is the website source for [Puppet Show](https://puppetshow.jo3.org/). Cloudflare Worker `port8080repo` serves the portal files from the `main` branch of this repository. Site edits become available after the Worker’s short cache expires; no GitHub Pages project or build step is needed. The portal links to [Puppet Master Light](https://puppet-master-light-site.onrender.com/), a browser-based app with an embedded web browser and an AI sidebar.
+This is the website source for [Puppet Show](https://www.puppetshow.jo3.org/). Cloudflare Worker `port8080repo` serves the portal files from the `main` branch of this repository. Site edits become available after the Worker’s short cache expires; no GitHub Pages project or build step is needed. The portal links to [Puppet Master Light](https://puppet-master-light-site.onrender.com/), a browser-based app with an embedded web browser and an AI sidebar.
 
 ## Downloads
 
